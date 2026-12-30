@@ -957,8 +957,8 @@
     <div class="modal-card narrow">
       <div class="modal-head">
         <div>
-          <h2>Функционал старшего смены</h2>
-          <p>После входа доступны дополнительные настройки.</p>
+          <h2>Настройки</h2>
+          <p>Для изменения настроек введите пароль.</p>
         </div>
         <button class="button secondary" id="closeSupervisorModalBtn" type="button">Закрыть</button>
       </div>
@@ -1226,7 +1226,7 @@
     }
 
     async function saveSeniorSettings(settings){
-      if (!seniorUnlocked || !supervisorAuth || supervisorAuth.currentUser?.uid !== SENIOR_UID) throw new Error("Сначала войдите как старший смены.");
+      if (!seniorUnlocked || !supervisorAuth || supervisorAuth.currentUser?.uid !== SENIOR_UID) throw new Error("Сначала войдите в настройки.");
       await supervisorDb.collection("app_settings").doc("supervisor_shift_settings").set(settings);
     }
 
@@ -1718,7 +1718,7 @@
         const [settingsSnap,oldSnap,...dest] = await Promise.all([tx.get(seniorSettingsDocRef),oldRef ? tx.get(oldRef) : Promise.resolve(null),...refs.map(ref=>tx.get(ref))]);
         const settings = normalizeSeniorSettings(settingsSnap.data() || {});
         if(sourceId && !oldSnap?.exists) throw new Error("Запись уже удалена.");
-        if(sourceId && settings.lockEdits) throw new Error("Редактирование и перенос заблокированы старшим смены.");
+        if(sourceId && settings.lockEdits) throw new Error("Редактирование и перенос отключены в настройках.");
         const base=oldSnap?.data() || {};
         const occupied=dest.filter(d=>d.exists && d.id!==sourceId).map(d=>normalizedBooking(d.data(),d.id));
         const lunches=occupied.filter(b=>bookingTypeOf(b)==="lunch");
@@ -1778,7 +1778,7 @@
       const editError = document.getElementById("editError");
       editError.textContent = "";
       if (isSupervisorEditLocked()){
-        setResult("Редактирование заблокировано функционалом старшего смены.", true);
+        setResult("Редактирование отключено в настройках.", true);
         return;
       }
 
@@ -1827,13 +1827,13 @@
       if (!booking) return;
 
       if (isSupervisorEditLocked()){
-        throw new Error("Удаление заблокировано функционалом старшего смены.");
+        throw new Error("Удаление отключено в настройках.");
       }
 
       await db.runTransaction(async tx=>{
         const ref=db.collection(collectionName).doc(booking.id);
         const [snap,settings]=await Promise.all([tx.get(ref),tx.get(seniorSettingsDocRef)]);
-        if(normalizeSeniorSettings(settings.data()||{}).lockEdits) throw new Error("Удаление заблокировано старшим смены.");
+        if(normalizeSeniorSettings(settings.data()||{}).lockEdits) throw new Error("Удаление отключено в настройках.");
         if(!snap.exists) throw new Error("Запись уже удалена.");
         tx.delete(ref);
       });
@@ -2210,7 +2210,7 @@
           const credential=await supervisorAuth.signInWithEmailAndPassword(SENIOR_ACCOUNT,entered);
           if(epoch!==supervisorLoginEpoch || !supervisorModal.classList.contains("open") || credential.user.uid!==SENIOR_UID) {
             await supervisorAuth.signOut();
-            if(epoch===supervisorLoginEpoch && supervisorError)supervisorError.textContent="Нет доступа старшего смены.";
+            if(epoch===supervisorLoginEpoch && supervisorError)supervisorError.textContent="Нет доступа к настройкам.";
             return;
           }
           if(supervisorError) supervisorError.textContent="";
