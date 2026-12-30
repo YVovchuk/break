@@ -820,6 +820,26 @@
     @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
   
+/* Search, local time marker and status */
+    .board-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:0 0 14px}
+    .board-search{flex:1 1 200px;min-width:0;display:grid;gap:4px}
+    .board-search input{min-height:40px;padding:8px 11px}
+    .board-search-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+    .search-results{display:flex;gap:6px;flex-wrap:wrap;max-height:135px;overflow:auto;align-items:center;margin:-5px 0 12px;color:var(--muted);font-size:12px}
+    .search-results[hidden],.connection-note[hidden]{display:none}
+    .search-result{background:#e8f4ee;color:#176441;border:1px solid #bbdec9;border-radius:7px;padding:6px 9px;font:inherit;font-weight:600;cursor:pointer}
+    .type-row.search-match{box-shadow:inset 0 0 0 2px #299360}
+    .slot.current-slot{outline:2px solid #299360;outline-offset:1px;scroll-margin-block:20px}
+    .slot.current-slot .slot-time::after{content:attr(data-current-label);color:#176441;background:#e8f4ee;border-radius:5px;padding:2px 5px;font-size:10px;font-weight:700;white-space:nowrap}
+    .slot-time{gap:4px;flex-wrap:wrap}
+    .slot{scroll-margin-block:20px}
+    .connection-note{font-size:12px;line-height:1.45;color:#805316;background:#fff6e5;border:1px solid #f1d8ac;border-radius:8px;padding:8px 12px;margin:0 0 12px}
+    .connection-note .text-btn{margin-left:7px}
+    .modal-connection-note{font-size:12px;color:#805316;line-height:1.4;margin:0}
+    .edit-form .modal-connection-note{grid-column:1/-1}
+    .dot.offline,.dot.error{background:var(--danger);box-shadow:none}
+    .version-note{text-align:right;font-size:11px;color:var(--muted);padding:10px 4px 3px}
+    @media(max-width:760px){.board-tools{align-items:stretch}.board-search{flex-basis:100%}.slot.current-slot .slot-time::after{font-size:9px}}
 /* Full Excel-style lunch timetable */
 .lunch-table-scroll{overflow:auto;max-height:65vh;max-height:65dvh;border:1px solid #d6dde8;border-radius:12px;background:#fff;isolation:isolate;overscroll-behavior:contain}
 .lunch-table{width:max-content;min-width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:13px}
@@ -902,10 +922,17 @@
             </div>
             <div class="summary"><div class="stat"><strong id="lunchCount">0</strong><span>Обедов</span></div><div class="stat"><strong id="breakCount">0</strong><span>Перерывов</span></div><div class="stat"><strong id="freeCount">0</strong><span>Свободно выбранного типа</span></div></div>
 
+            <div class="board-tools">
+              <div class="board-search"><label for="bookingSearch">Найти запись по имени</label><input id="bookingSearch" type="search" maxlength="80" autocomplete="off" placeholder="Введите имя сотрудника" /></div>
+              <div class="board-search-actions"><button class="button ghost" id="clearSearchBtn" type="button" disabled>Очистить</button><button class="button secondary" id="currentTimeBtn" type="button" disabled>К текущему времени</button></div>
+            </div>
+            <div class="search-results" id="bookingSearchResults" aria-live="polite" hidden></div>
+            <div class="connection-note" id="connectionNote" hidden><span id="connectionNoteText" role="status"></span> <button class="text-btn" type="button" id="connectionRetryBtn" hidden>Повторить подключение</button></div>
             <div class="board" id="board"></div>
       </section>
 
     </div>
+    <footer class="version-note">Версия 2026.12.30-2</footer>
   </div>
 
   <div class="modal" id="editModal" aria-hidden="true">
@@ -932,6 +959,7 @@
           <label for="editTime">Время</label>
           <select id="editTime"></select>
         </div>
+        <p class="modal-connection-note" id="editConnectionNote" role="status" hidden>Нет актуального соединения. Сохранение и удаление пока недоступны.</p>
         <div class="edit-error" id="editError" role="alert"></div><div class="edit-help">Карандаш открывает редактирование. Перетаскивание слота переносит бронь в другую ячейку без открытия формы.</div>
         <div class="edit-history">
           <div class="edit-history-head">
@@ -1000,6 +1028,7 @@
       <div id="supervisorPanelView" class="hidden">
         <div class="admin-panel">
           <div class="admin-status" id="supervisorStatusText"></div>
+          <p class="modal-connection-note" id="supervisorConnectionNote" role="status" hidden>Нет актуального соединения. Изменение настроек пока недоступно.</p>
 
           <label class="admin-toggle">
             <div>
@@ -1112,6 +1141,19 @@
     let selectedTime = null;
     let selectedLunchSlot = null;
     let dataReady = false, authReady = false, busy = false;
+    let dayServerReady = false, settingsServerReady = false, dayError = null, settingsError = null, authError = null;
+    let authStarting = false, retryTimer = null, reconnectWatchdog = null, retryDelay = 3000, retryAttempts = 0;
+    let editingUnavailable = false, editDateLoading = false;
+    let renderedDate = null;
+    const slotViews = new Map();
+    const bookingSearchEl = document.getElementById("bookingSearch");
+    const bookingSearchResults = document.getElementById("bookingSearchResults");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const currentTimeBtn = document.getElementById("currentTimeBtn");
+    const connectionNote = document.getElementById("connectionNote");
+    const connectionNoteText = document.getElementById("connectionNoteText");
+    const connectionRetryBtn = document.getElementById("connectionRetryBtn");
+    let searchResultsSignature = "";
     let subscribedDate = null, subscriptionEpoch = 0, editEpoch = 0;
     let selectedType = "break";
     let currentMonth = new Date();
@@ -1251,6 +1293,7 @@
     }
 
     async function saveSeniorSettings(settings){
+      requireConnection();
       if (!seniorUnlocked || !supervisorAuth || supervisorAuth.currentUser?.uid !== SENIOR_UID) throw new Error("Сначала войдите в настройки.");
       await supervisorDb.collection("app_settings").doc("supervisor_shift_settings").set(settings);
     }
@@ -1258,22 +1301,27 @@
     function subscribeSeniorSettings(){
       if (seniorSettingsUnsub) seniorSettingsUnsub();
 
-      seniorSettingsUnsub = seniorSettingsDocRef.onSnapshot(async snap => {
+      settingsError=null; settingsServerReady=false;updateConnectionStatus();
+      seniorSettingsUnsub = seniorSettingsDocRef.onSnapshot({includeMetadataChanges:true}, snap => {
+        const previous=JSON.stringify(seniorSettings);
+        settingsServerReady=!snap.metadata.fromCache && !snap.metadata.hasPendingWrites;
+        settingsError=null;
         if (snap.exists){
           seniorSettings = normalizeSeniorSettings(snap.data() || {});
         } else {
           seniorSettings = normalizeSeniorSettings(SENIOR_DEFAULTS);
         }
 
-        applySupervisorRestrictions();
-        renderBoard();
-        if (allModal && allModal.classList.contains("open")) renderAllBookings();
-        if (editModal && editModal.classList.contains("open") && editingBooking){
-          renderEditTimeOptions(editDateEl.value, editingBooking.id, editTimeEl.value, bookingTypeOf(editingBooking));
-          renderEditHistory(editingBooking);
+        updateConnectionStatus();
+        if(previous !== JSON.stringify(seniorSettings)){
+          renderBoard();
+          if (allModal && allModal.classList.contains("open")) renderAllBookings();
+          refreshOpenEditModal();
         }
       }, err => {
         console.error("Ошибка подписки на общие настройки:", err);
+        settingsError=err;settingsServerReady=false;
+        updateConnectionStatus();scheduleConnectionRetry(err);
       });
     }
 
@@ -1286,11 +1334,11 @@
 
       if (editNameEl) editNameEl.disabled = locked;
       if (editDateEl) editDateEl.disabled = locked;
-      if (editTimeEl) editTimeEl.disabled = locked;
-      if (deleteEditBtn) deleteEditBtn.disabled = locked;
+      if (editTimeEl) editTimeEl.disabled = locked || editDateLoading;
+      if (deleteEditBtn) deleteEditBtn.disabled = locked || busy || editingUnavailable || !canMutate();
       if (editForm) {
         const submitBtn = editForm.querySelector('button[type="submit"]');
-        if (submitBtn) submitBtn.disabled = locked;
+        if (submitBtn) submitBtn.disabled = locked || busy || editingUnavailable || editDateLoading || !canMutate();
       }
 
       if (supervisorStatusText){
@@ -1305,7 +1353,7 @@
       if (allowTwoLunchesToggle) allowTwoLunchesToggle.checked = !!seniorSettings.allowTwoLunches;
       if (allowLunchAndBreakToggle) allowLunchAndBreakToggle.checked = !!seniorSettings.blockMixedTypes;
       if (lockEditsToggle) lockEditsToggle.checked = !!seniorSettings.lockEdits;
-      [allowTwoLunchesToggle,allowLunchAndBreakToggle,lockEditsToggle].forEach(el=>{if(el) el.disabled = !seniorUnlocked || supervisorSaving;});
+      [allowTwoLunchesToggle,allowLunchAndBreakToggle,lockEditsToggle].forEach(el=>{if(el) el.disabled = !seniorUnlocked || supervisorSaving || !canMutate();});
     }
 
     function openSupervisorModal(){
@@ -1355,7 +1403,7 @@
     }
 
     async function syncSupervisorSettingsFromUi(){
-      if(!seniorUnlocked || supervisorSaving) return;
+      if(!seniorUnlocked || supervisorSaving || !canMutate()) return;
       const next = normalizeSeniorSettings({
         allowTwoLunches: !!allowTwoLunchesToggle?.checked,
         blockMixedTypes: !!allowLunchAndBreakToggle?.checked,
@@ -1383,11 +1431,81 @@
       }
     }
 
-    function setStatus(ok){
-      if (!dbState) return;
-      dbState.innerHTML = ok
-        ? '<span class="dot"></span><span>Подключено</span>'
-        : '<span class="dot" style="background:var(--danger);box-shadow:0 0 0 4px rgba(220,38,38,.12)"></span><span>Ошибка базы</span>';
+    function canMutate(){
+      return navigator.onLine !== false && authReady && dayServerReady && settingsServerReady && !dayError && !settingsError && !authError;
+    }
+
+    function updateConnectionStatus(){
+      const offline = navigator.onLine === false;
+      const error = authError || dayError || settingsError;
+      const ok = canMutate();
+      const cached = dataReady && !ok;
+      const state = offline ? "offline" : error ? "error" : ok ? "connected" : "pending";
+      const label = offline ? "Нет связи" : error ? "Ошибка связи" : ok ? "Подключено" : "Подключение…";
+      const explanation = ok ? "" : cached
+        ? "Показаны последние полученные данные. Бронирование и изменения доступны после восстановления связи."
+        : error ? "Не удалось получить расписание или настройки. Изменения недоступны."
+        : "Ожидаем актуальные данные. Бронирование и изменения пока недоступны.";
+      if(dbState.dataset.state !== state){
+        dbState.dataset.state = state;
+        dbState.replaceChildren();
+        const dot = document.createElement("span");
+        dot.className = state === "connected" ? "dot" : `dot ${state}`;
+        const title = document.createElement("span"); title.textContent=label;
+        dbState.append(dot,title);
+      }
+      if(connectionNoteText.textContent !== explanation) connectionNoteText.textContent=explanation;
+      connectionNote.hidden = !explanation;
+      connectionRetryBtn.hidden=offline || !error;
+      for(const id of ["lunchConnectionNote","editConnectionNote","supervisorConnectionNote"]){
+        const note=document.getElementById(id);if(note)note.hidden=ok;
+      }
+      if(ok){
+        retryDelay=3000;retryAttempts=0;
+        if(retryTimer){clearTimeout(retryTimer);retryTimer=null;}
+        if(reconnectWatchdog){clearTimeout(reconnectWatchdog);reconnectWatchdog=null;}
+      }
+      updateCounts();
+      applySupervisorRestrictions();
+    }
+
+    function transientConnectionError(err){
+      const code=String(err?.code || "").split("/").pop();
+      return ["network-request-failed","unavailable","deadline-exceeded","cancelled","aborted","internal"].includes(code);
+    }
+
+    function scheduleConnectionRetry(err){
+      if(!transientConnectionError(err) || retryTimer || navigator.onLine === false || retryAttempts>=5) return;
+      retryTimer=setTimeout(()=>{
+        retryTimer=null;retryAttempts++;
+        retryConnection();
+      },retryDelay);
+      retryDelay=Math.min(retryDelay*2,30000);
+    }
+
+    function retryConnection(manual=false){
+      if(navigator.onLine === false) return;
+      if(manual){retryAttempts=0;retryDelay=3000;if(retryTimer){clearTimeout(retryTimer);retryTimer=null;}}
+      if(!authReady){if(manual || !authError || transientConnectionError(authError))void connectAuth();return;}
+      if(settingsError && (manual || transientConnectionError(settingsError))) subscribeSeniorSettings();
+      if(dayError && (manual || transientConnectionError(dayError))) subscribe(true);
+    }
+
+    function watchReconnection(){
+      if(reconnectWatchdog)clearTimeout(reconnectWatchdog);
+      if(navigator.onLine===false || canMutate())return;
+      reconnectWatchdog=setTimeout(()=>{
+        reconnectWatchdog=null;
+        // Normal reconnect uses the existing listeners. Only after a browser network transition,
+        // if the SDK still has not confirmed the stream, restart the affected listener once.
+        if(navigator.onLine===false || canMutate() || !authReady)return;
+        if(!dayServerReady && !dayError)subscribe(true);
+        if(!settingsServerReady && !settingsError)subscribeSeniorSettings();
+      },12000);
+    }
+
+    function requireConnection(){
+      if(!canMutate()) throw new Error("Нет актуального соединения с базой. Дождитесь восстановления связи.");
     }
 
     function generateTimes(){
@@ -1550,6 +1668,7 @@
       if (isSupervisorEditLocked()) return;
 
       const html5Start = (e) => {
+        if(!canMutate()){e.preventDefault();return;}
         if (e.target && e.target.closest && e.target.closest(".icon-btn")) return;
         if (!e.dataTransfer) return;
         e.dataTransfer.setData("text/plain", booking.id);
@@ -1558,7 +1677,7 @@
       };
 
       const pointerStart = (e) => {
-        if (e.button !== 0) return;
+        if (e.button !== 0 || !canMutate()) return;
         if (e.target && e.target.closest && e.target.closest(".icon-btn")) return;
 
         dragSession = {
@@ -1626,6 +1745,12 @@
       return map;
     }
 
+    function selectionAvailable(){
+      if(!selectedTime || !canPlaceBooking(selectedDate,selectedTime,selectedType)) return false;
+      if(selectedType!=="lunch" || !selectedLunchSlot) return true;
+      return (selectedLunchSlot!==2 || seniorSettings.allowTwoLunches) && !lunchesAt(selectedDate,selectedTime).some(b=>lunchSlotOf(b)===selectedLunchSlot);
+    }
+
     function updateCounts(){
       const day = bookingsFor(selectedDate);
       document.getElementById("lunchCount").textContent = dataReady ? day.filter(b => bookingTypeOf(b) === "lunch").length : "—";
@@ -1634,7 +1759,7 @@
         if (!canPlaceBooking(selectedDate,t,selectedType)) return n;
         return n + (selectedType === "lunch" && seniorSettings.allowTwoLunches ? 2-lunchesAt(selectedDate,t).length : 1);
       },0) : "—";
-      bookBtn.disabled = busy || !dataReady || !selectedTime || !canPlaceBooking(selectedDate,selectedTime,selectedType);
+      bookBtn.disabled = busy || !canMutate() || !dataReady || !selectionAvailable();
       document.body.classList.toggle("has-selection", !!selectedTime && dataReady);
     }
 
@@ -1693,9 +1818,16 @@
     }
 
     function renderEditTimeOptions(date, currentId, currentTime, type){
+      const options = times.map(time => ({time,canBook:canPlaceBooking(date,time,type,currentId)}));
+      const signature=JSON.stringify(options);
+      if(editTimeEl.dataset.signature===signature){
+        const value=options.some(o=>o.time===currentTime && o.canBook)?currentTime:"";
+        if(editTimeEl.value!==value)editTimeEl.value=value;
+        return;
+      }
+      editTimeEl.dataset.signature=signature;
       editTimeEl.innerHTML = "";
-      times.forEach(time => {
-        const canBook = canPlaceBooking(date, time, type, currentId);
+      options.forEach(({time,canBook}) => {
         const opt = document.createElement("option");
         opt.value = time;
         opt.textContent = canBook ? time : `${time} — занято`;
@@ -1703,11 +1835,27 @@
         if (time === currentTime && canBook) opt.selected = true;
         editTimeEl.appendChild(opt);
       });
-      if (editTimeEl.selectedOptions[0]?.disabled) editTimeEl.selectedIndex = -1;
+      editTimeEl.value = options.some(o=>o.time===currentTime && o.canBook)?currentTime:"";
+    }
+
+    function refreshOpenEditModal(){
+      if(!editModal.classList.contains("open") || !editingBooking) return;
+      const fresh=bookingById(editingBooking.id);
+      if(!fresh && dayServerReady && editingBooking.date===selectedDate && !busy){
+        editingUnavailable=true;
+        document.getElementById("editError").textContent="Запись уже удалена или перенесена. Закройте форму и выберите нужную запись.";
+      }
+      if(fresh && !editingUnavailable){
+        const changed=JSON.stringify(fresh.history||[])!==JSON.stringify(editingBooking.history||[]);
+        editingBooking=fresh;
+        if(!editDateLoading) renderEditTimeOptions(editDateEl.value, editingBooking.id, editTimeEl.value, bookingTypeOf(editingBooking));
+        if(changed)renderEditHistory(editingBooking);
+      }
+      applySupervisorRestrictions();
     }
 
     function openEditModal(booking){
-      editingBooking = booking;
+      editingBooking = booking; editingUnavailable=false; editDateLoading=false;
       document.getElementById("editError").textContent = "";
       editBookingId.value = booking.id;
       editNameEl.value = booking.bookedBy || "";
@@ -1726,10 +1874,10 @@
     function closeEditModal(){
       editModal.classList.remove("open");
       editModal.setAttribute("aria-hidden", "true");
-      editingBooking = null; editEpoch++;
+      editingBooking = null; editEpoch++; editingUnavailable=false; editDateLoading=false;
       bookingsCache = bookingsCache.filter(b => b.date === selectedDate);
       editForm.reset();
-      editTimeEl.innerHTML = "";
+      editTimeEl.innerHTML = ""; delete editTimeEl.dataset.signature;
       if (editHistoryList) editHistoryList.innerHTML = "";
       applySupervisorRestrictions();
     }
@@ -1739,6 +1887,7 @@
     }
 
     async function saveRecord({sourceId=null,name,date,time,type=selectedType,requestedLunchSlot=null}){
+      requireConnection();
       if (!name || name.length>80 || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !times.includes(time) || !bookingTypes[type]) throw new Error("Проверьте имя, дату и время.");
       const col = db.collection(collectionName);
       const oldRef = sourceId ? col.doc(sourceId) : null;
@@ -1777,7 +1926,7 @@
     }
 
     async function createBooking(){
-      if (busy || !dataReady) return;
+      if (busy || !dataReady || !canMutate()) return;
       const name = nameEl.value.trim();
       if (!name){
         setResult("Введите имя.", true);
@@ -1806,7 +1955,7 @@
 
     async function saveEditedBooking(e){
       e.preventDefault();
-      if (!editingBooking || busy) return;
+      if (!editingBooking || busy || editingUnavailable || editDateLoading || !canMutate()) return;
       const editError = document.getElementById("editError");
       editError.textContent = "";
       if (isSupervisorEditLocked()){
@@ -1855,6 +2004,7 @@
     }
 
     async function deleteBookingById(bookingId){
+      requireConnection();
       const booking = bookingById(bookingId);
       if (!booking) return;
 
@@ -1889,10 +2039,10 @@
     }
 
     async function deleteEditingBooking(){
-      if (!editingBooking || busy || deleteConfirmDialog.open) return;
+      if (!editingBooking || busy || editingUnavailable || !canMutate() || deleteConfirmDialog.open) return;
       const booking = editingBooking;
       if(!await confirmBookingDeletion(booking)) return;
-      if(busy || editingBooking?.id!==booking.id) return;
+      if(busy || editingUnavailable || !canMutate() || editingBooking?.id!==booking.id) return;
       busy=true;
       try{await deleteBookingById(booking.id);}
       catch(err){document.getElementById("editError").textContent=err?.message || "Не удалось удалить бронь.";}
@@ -1923,6 +2073,7 @@
       document.body.classList.remove("dragging-booking");
       showTrash(false);
       clearDropTargets();
+      renderBoard();
     }
 
     async function moveBookingToTarget(targetDate, targetTime, bookingId = dragBookingId || dragSession?.bookingId){
@@ -1972,166 +2123,230 @@
       `;
     }
 
-    function renderBoard(){
-      const dayBookings = bookingsByTime(selectedDate);
-      document.getElementById("boardDate").textContent = new Date(selectedDate+"T12:00:00").toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"});
-      boardEl.innerHTML = "";
-      if(!dataReady){boardEl.innerHTML='<div class="loading-board">Загрузка расписания…</div>'; updateCounts();return;}
-      const rows = chunk(times, slotsPerRow);
+    function buildBoardSkeleton(){
+      renderedDate=selectedDate;slotViews.clear();boardEl.replaceChildren();
+      chunk(times,slotsPerRow).forEach((rowTimes,rowIndex)=>{
+        const hour=startHour+rowIndex;
+        const band=document.createElement("div");band.className="band";
+        band.innerHTML=`<div class="band-title"><div><strong>${String(hour).padStart(2,"0")}:00</strong><span> — ${String(hour+1).padStart(2,"0")}:00</span></div></div>`;
+        const grid=document.createElement("div");grid.className="slot-grid";
+        rowTimes.forEach(time=>{
+          const el=document.createElement("div");el.className="slot";el.dataset.date=selectedDate;el.dataset.time=time;
+          slotViews.set(time,{el,signature:null});grid.append(el);
+        });
+        band.append(grid);boardEl.append(band);
+      });
+    }
 
-      rows.forEach((rowTimes, rowIndex) => {
-        const hour = startHour + rowIndex;
-        const band = document.createElement("div");
-        band.className = "band";
-        band.innerHTML = `
-          <div class="band-title">
-            <div>
-              <strong>${String(hour).padStart(2, "0")}:00</strong>
-              <span> — ${String(hour + 1).padStart(2, "0")}:00</span>
-            </div>
-            
+    function renderSlot(time,dayBookings){
+      const lunchBookings = dayBookings.get(time)?.lunch || [];
+      const brk = dayBookings.get(time)?.break || null;
+      const lunchAllowed = canPlaceBooking(selectedDate, time, "lunch");
+      const breakAllowed = canPlaceBooking(selectedDate, time, "break");
+      const lunchUnavailableText = lunchBookings.length >= 2
+        ? "Есть два обеда"
+        : (brk && !seniorSettings.allowLunchAndBreakInSlot)
+          ? "Есть перерыв"
+          : (brk && lunchBookings.length >= 1)
+            ? "Есть перерыв и обед"
+            : "Недоступно";
+      const breakUnavailableText = lunchBookings.length >= 2 && !seniorSettings.allowLunchAndBreakInSlot
+        ? "Есть два обеда"
+        : (lunchBookings.length >= 1 && !seniorSettings.allowLunchAndBreakInSlot)
+          ? "Есть обед"
+          : "Недоступно";
+
+      const slotHTML = `
+        <div class="slot-head">
+          <div class="slot-time">
+            <strong>${time}</strong>
           </div>
-        `;
+          <small class="slot-type-label"></small>
+        </div>
+        <div class="slot-types">
+          ${typeRowHtml("lunch", lunchBookings.find(b=>lunchSlotOf(b)===1) || null, 1, lunchAllowed, lunchUnavailableText)}
+          ${typeRowHtml("lunch", lunchBookings.find(b=>lunchSlotOf(b)===2) || null, 2, lunchAllowed && seniorSettings.allowTwoLunches, lunchUnavailableText)}
+          ${typeRowHtml("break", brk, null, breakAllowed, breakUnavailableText)}
+        </div>
+      `;
 
-        const grid = document.createElement("div");
-        grid.className = "slot-grid";
+      const full=!lunchAllowed && !breakAllowed;
+      const view=slotViews.get(time);
+      const signature=JSON.stringify([slotHTML,full]);
+      if(view?.signature===signature) return;
+      // Do not remove the originating DOM while an unrelated realtime update arrives during a drag.
+      if(view?.el.querySelector(".dragging") && dragBookingId) return;
+      const slot=document.createElement("div");
+      slot.className="slot";slot.dataset.date=selectedDate;slot.dataset.time=time;slot.tabIndex=-1;
+      const focused=document.activeElement;
+      const rowBefore=view?.el.contains(focused)?focused.closest(".type-row"):null;
+      const focusBefore= rowBefore ? {type:rowBefore.dataset.type,slot:rowBefore.dataset.lunchSlot||"",kind:focused.classList.contains("icon-btn")?".icon-btn":focused.classList.contains("drag-handle")?".drag-handle":""} : null;
+      slot.innerHTML=slotHTML;
+      slot.classList.toggle("booked",full);
 
-        const label = document.createElement("div");
-        label.className = "slot-label";
-        label.innerHTML = `${String(hour).padStart(2, "0")}:00`;
-        // The hour is already displayed in the band heading.
+      const choose=(type,lunchSlot=null)=>{
+        if(!canPlaceBooking(selectedDate,time,type)) {setResult("Эта ячейка недоступна.",true);return;}
+        selectedType=type; selectedTime=time; selectedLunchSlot=lunchSlot;
+        typeButtons.forEach(btn=>{const active=btn.dataset.bookingType===type;btn.classList.toggle("active",active);btn.setAttribute("aria-pressed",String(active));});
+        updateBoardSelection();
+        setResult(`<b>${time} · ${bookingTypes[type].label}</b><br>Нажмите «Забронировать» для подтверждения.`);
+        updateCounts();
+      };
+      slot.addEventListener("click", e => {
+        if(e.target.closest(".type-row")) return;
+        choose(selectedType);
+      });
+      slot.querySelectorAll(".type-row.booked").forEach(row => {
+        const bookingId = row.dataset.bookingId;
+        const booking = bookingById(bookingId);
+        if (!booking) return;
 
-        rowTimes.forEach(time => {
-          const lunchBookings = dayBookings.get(time)?.lunch || [];
-          const brk = dayBookings.get(time)?.break || null;
-          const lunchAllowed = canPlaceBooking(selectedDate, time, "lunch");
-          const breakAllowed = canPlaceBooking(selectedDate, time, "break");
-          const lunchUnavailableText = lunchBookings.length >= 2
-            ? "Есть два обеда"
-            : (brk && !seniorSettings.allowLunchAndBreakInSlot)
-              ? "Есть перерыв"
-              : (brk && lunchBookings.length >= 1)
-                ? "Есть перерыв и обед"
-                : "Недоступно";
-          const breakUnavailableText = lunchBookings.length >= 2 && !seniorSettings.allowLunchAndBreakInSlot
-            ? "Есть два обеда"
-            : (lunchBookings.length >= 1 && !seniorSettings.allowLunchAndBreakInSlot)
-              ? "Есть обед"
-              : "Недоступно";
-
-          const slot = document.createElement("div");
-          slot.className = "slot";
-          slot.dataset.date = selectedDate;
-          slot.dataset.time = time;
-          if (selectedTime === time) slot.classList.add("selected-slot");
-
-          slot.innerHTML = `
-            <div class="slot-head">
-              <div class="slot-time">
-                <strong>${time}</strong>
-              </div>
-              <small>${bookingTypes[selectedType].label}</small>
-            </div>
-            <div class="slot-types">
-              ${typeRowHtml("lunch", lunchBookings.find(b=>lunchSlotOf(b)===1) || null, 1, lunchAllowed, lunchUnavailableText)}
-              ${typeRowHtml("lunch", lunchBookings.find(b=>lunchSlotOf(b)===2) || null, 2, lunchAllowed && seniorSettings.allowTwoLunches, lunchUnavailableText)}
-              ${typeRowHtml("break", brk, null, breakAllowed, breakUnavailableText)}
-            </div>
-          `;
-
-          if (selectedTime === time) {
-            const selectedRow=slot.querySelector(`.type-row.free[data-type="${selectedType}"]${selectedLunchSlot?`[data-lunch-slot="${selectedLunchSlot}"]`:""}`);
-            selectedRow?.classList.add("selected-row");
-          }
-          if (!lunchAllowed && !breakAllowed){
-            slot.classList.add("booked");
-          }
-
-          const choose=(type,lunchSlot=null)=>{
-            if(!canPlaceBooking(selectedDate,time,type)) {setResult("Эта ячейка недоступна.",true);return;}
-            selectedType=type; selectedTime=time; selectedLunchSlot=lunchSlot;
-            typeButtons.forEach(btn=>{const active=btn.dataset.bookingType===type;btn.classList.toggle("active",active);btn.setAttribute("aria-pressed",String(active));});
-            boardEl.querySelectorAll(".selected-slot,.selected-row").forEach(el=>el.classList.remove("selected-slot","selected-row"));
-            slot.classList.add("selected-slot");
-            const chosen=slot.querySelector(`.type-row.free[data-type="${type}"]${lunchSlot?`[data-lunch-slot="${lunchSlot}"]`:""}`);
-            chosen?.classList.add("selected-row");
-            setResult(`<b>${time} · ${bookingTypes[type].label}</b><br>Нажмите «Забронировать» для подтверждения.`);
-            updateCounts();
-          };
-          slot.addEventListener("click", e => {
-            if(e.target.closest(".type-row")) return;
-            choose(selectedType);
-          });
-          slot.querySelectorAll(".type-row.booked").forEach(row => {
-            const bookingId = row.dataset.bookingId;
-            const booking = bookingById(bookingId);
-            if (!booking) return;
-
-            row.addEventListener("click", e => {
-              if (e.target.closest(".icon-btn")) return;
-              e.stopPropagation();
-            });
-
-            const editBtn = row.querySelector(".icon-btn");
-            if (editBtn){
-              editBtn.addEventListener("click", e => {
-                e.stopPropagation();
-                openEditModal(booking);
-              });
-            }
-
-            bindDragEvents(row, booking);
-
-            row.addEventListener("dragover", e => {
-              if (!dragBookingId) return;
-              e.preventDefault();
-              row.classList.add("drop-target");
-            });
-
-            row.addEventListener("dragleave", () => {
-              row.classList.remove("drop-target");
-            });
-
-            row.addEventListener("drop", async e => {
-              e.preventDefault();
-              e.stopPropagation();
-              row.classList.remove("drop-target");
-              if (!dragBookingId) return;
-              await moveBookingToTarget(selectedDate, time);
-            });
-          });
-
-          slot.querySelectorAll(".type-row.free").forEach(row=>{
-            const select=e=>{e.stopPropagation();choose(row.dataset.type,row.dataset.lunchSlot?Number(row.dataset.lunchSlot):null);};
-            row.addEventListener("click",select);
-            row.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(e);}});
-          });
-
-          slot.addEventListener("dragover", e => {
-            if (!dragBookingId) return;
-            e.preventDefault();
-            slot.classList.add("drop-target");
-          });
-
-          slot.addEventListener("dragleave", () => {
-            slot.classList.remove("drop-target");
-          });
-
-          slot.addEventListener("drop", async e => {
-            e.preventDefault();
-            slot.classList.remove("drop-target");
-            if (!dragBookingId) return;
-            await moveBookingToTarget(selectedDate, time);
-          });
-
-          grid.appendChild(slot);
+        row.addEventListener("click", e => {
+          if (e.target.closest(".icon-btn")) return;
+          e.stopPropagation();
         });
 
-        band.appendChild(grid);
-        boardEl.appendChild(band);
+        const editBtn = row.querySelector(".icon-btn");
+        if (editBtn){
+          editBtn.addEventListener("click", e => {
+            e.stopPropagation();
+            const fresh=bookingById(bookingId); if(fresh) openEditModal(fresh);
+          });
+        }
+
+        bindDragEvents(row, booking);
+
+        row.addEventListener("dragover", e => {
+          if (!dragBookingId) return;
+          e.preventDefault();
+          row.classList.add("drop-target");
+        });
+
+        row.addEventListener("dragleave", () => {
+          row.classList.remove("drop-target");
+        });
+
+        row.addEventListener("drop", async e => {
+          e.preventDefault();
+          e.stopPropagation();
+          row.classList.remove("drop-target");
+          if (!dragBookingId) return;
+          await moveBookingToTarget(selectedDate, time);
+        });
       });
 
-      updateCounts();
+      slot.querySelectorAll(".type-row.free").forEach(row=>{
+        const select=e=>{e.stopPropagation();choose(row.dataset.type,row.dataset.lunchSlot?Number(row.dataset.lunchSlot):null);};
+        row.addEventListener("click",select);
+        row.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(e);}});
+      });
+
+      slot.addEventListener("dragover", e => {
+        if (!dragBookingId) return;
+        e.preventDefault();
+        slot.classList.add("drop-target");
+      });
+
+      slot.addEventListener("dragleave", () => {
+        slot.classList.remove("drop-target");
+      });
+
+      slot.addEventListener("drop", async e => {
+        e.preventDefault();
+        slot.classList.remove("drop-target");
+        if (!dragBookingId) return;
+        await moveBookingToTarget(selectedDate, time);
+      });
+
+      view.el.replaceWith(slot);
+      slotViews.set(time,{el:slot,signature});
+      if(focusBefore){
+        const row=[...slot.querySelectorAll(".type-row")].find(r=>r.dataset.type===focusBefore.type && (r.dataset.lunchSlot||"")===focusBefore.slot);
+        const target=focusBefore.kind?row?.querySelector(focusBefore.kind):row;
+        (target && target.tabIndex>=0?target:slot).focus({preventScroll:true});
+      } else if(view.el===focused){slot.focus({preventScroll:true});}
+    }
+
+    function toggleClass(el,className,on){
+      if(el.classList.contains(className)!==!!on)el.classList.toggle(className,!!on);
+    }
+
+    function updateBoardSelection(){
+      for(const [time,{el}] of slotViews){
+        toggleClass(el,"selected-slot",selectedTime===time);
+        const label=el.querySelector(".slot-type-label");
+        if(label && label.textContent!==bookingTypes[selectedType].label) label.textContent=bookingTypes[selectedType].label;
+        const chosen=selectedTime===time?el.querySelector(`.type-row.free[data-type="${selectedType}"]${selectedLunchSlot?`[data-lunch-slot="${selectedLunchSlot}"]`:""}`):null;
+        el.querySelectorAll(".type-row.selected-row").forEach(row=>{if(row!==chosen)row.classList.remove("selected-row");});
+        if(chosen)toggleClass(chosen,"selected-row",true);
+      }
+    }
+
+    function currentBoardTime(now=new Date()){
+      if(selectedDate!==todayISO()) return null;
+      const minutes=now.getHours()*60+now.getMinutes();
+      if(minutes>=endHour*60) return null;
+      const slotMinutes=Math.max(startHour*60,Math.floor(minutes/stepMinutes)*stepMinutes);
+      return {time:`${String(Math.floor(slotMinutes/60)).padStart(2,"0")}:${String(slotMinutes%60).padStart(2,"0")}`,label:minutes<startHour*60?"Ближайшее":"Сейчас"};
+    }
+
+    function updateCurrentTime(){
+      const current=currentBoardTime();
+      for(const [time,{el}] of slotViews){
+        const active=current?.time===time;
+        toggleClass(el,"current-slot",active);
+        if(active){
+          if(el.getAttribute("aria-current")!=="time")el.setAttribute("aria-current","time");
+          const head=el.querySelector(".slot-time");if(head && head.dataset.currentLabel!==current.label)head.dataset.currentLabel=current.label;
+        }else if(el.hasAttribute("aria-current")) el.removeAttribute("aria-current");
+      }
+      currentTimeBtn.disabled=!dataReady || !current;
+      currentTimeBtn.title=current?`Перейти к ${current.time}`:selectedDate!==todayISO()?"Только для сегодняшнего дня":"Рабочие интервалы закончились";
+    }
+
+    function jumpToTime(time){
+      const slot=slotViews.get(time)?.el;
+      if(!slot)return;
+      slot.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+      slot.focus({preventScroll:true});
+    }
+
+    function updateBookingSearch(){
+      const query=normalizedEmployeeName(bookingSearchEl.value);
+      clearSearchBtn.disabled=!bookingSearchEl.value;
+      const matches=query && dataReady ? bookingsFor(selectedDate).filter(b=>normalizedEmployeeName(b.bookedBy).includes(query)).sort((a,b)=>a.time.localeCompare(b.time)||bookingLabel(a).localeCompare(bookingLabel(b),"ru")) : [];
+      const ids=new Set(matches.map(b=>b.id));
+      for(const {el} of slotViews.values()) el.querySelectorAll(".type-row.booked").forEach(row=>toggleClass(row,"search-match",ids.has(row.dataset.bookingId)));
+      bookingSearchResults.hidden=!query;
+      const signature=JSON.stringify([query,dataReady,matches.map(b=>[b.id,b.time,b.bookedBy,bookingLabel(b)])]);
+      if(signature===searchResultsSignature)return;
+      searchResultsSignature=signature;
+      bookingSearchResults.replaceChildren();
+      if(!query)return;
+      const count=document.createElement("span");
+      count.textContent=!dataReady?"Загрузка…":matches.length?`Найдено: ${matches.length}`:"Записей на этот день не найдено";
+      bookingSearchResults.append(count);
+      for(const b of matches){
+        const btn=document.createElement("button");btn.type="button";btn.className="search-result";
+        btn.textContent=`${b.time} · ${bookingLabel(b)} · ${b.bookedBy}`;
+        btn.addEventListener("click",()=>jumpToTime(b.time));bookingSearchResults.append(btn);
+      }
+    }
+
+    function renderBoard(){
+      const boardDate=document.getElementById("boardDate"),label=new Date(selectedDate+"T12:00:00").toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"});
+      if(boardDate.textContent!==label)boardDate.textContent=label;
+      if(canMutate() && selectedTime && !selectionAvailable() && !busy){selectedTime=null;selectedLunchSlot=null;setResult("Ячейку уже заняли или она недоступна. Выберите другую.",true);}
+      if(!dataReady){
+        renderedDate=null;slotViews.clear();
+        const message=dayError||authError?"Не удалось загрузить график. Ожидаем восстановления связи…":"Загрузка расписания…";
+        if(boardEl.firstElementChild?.textContent!==message) boardEl.innerHTML=`<div class="loading-board">${message}</div>`;
+        updateCounts();updateCurrentTime();updateBookingSearch();return;
+      }
+      if(renderedDate!==selectedDate || slotViews.size!==times.length)buildBoardSkeleton();
+      const dayBookings=bookingsByTime(selectedDate);
+      for(const time of times)renderSlot(time,dayBookings);
+      updateBoardSelection();updateCurrentTime();updateBookingSearch();updateCounts();
     }
 
     function renderAllBookings(){
@@ -2192,41 +2407,40 @@
       allModal.setAttribute("aria-hidden", "true");
     }
 
-    function subscribe(){
-      if (subscribedDate===selectedDate && unsub) {renderBoard();return;}
+    function subscribe(force=false){
+      if (!force && subscribedDate===selectedDate && unsub) {renderBoard();return;}
       if (unsub) unsub();
       const date=selectedDate, epoch=++subscriptionEpoch;
-      subscribedDate=date;dataReady=false;bookingsCache=[]; renderBoard();
-      unsub = db.collection(collectionName).where("date","==",date).onSnapshot(snap => {
+      const sameDate=subscribedDate===date;
+      subscribedDate=date;dayServerReady=false;dayError=null;
+      if(!sameDate){dataReady=false;bookingsCache=[];}
+      updateConnectionStatus();renderBoard();
+      if(document.getElementById("lunchesModal")?.classList.contains("open"))renderLunchExcel();
+      let firstSnapshot=true;
+      unsub=db.collection(collectionName).where("date","==",date).onSnapshot({includeMetadataChanges:true},snap=>{
         if(epoch!==subscriptionEpoch)return;
-        const list = [];
-        snap.forEach(doc => {
-          const d = doc.data();
-          if (!d || !d.bookedBy) return;
-          list.push(normalizedBooking(d, doc.id));
-        });
-        bookingsCache = [...bookingsCache.filter(b=>b.date!==date),...list];
-        dataReady=true;
-        if(selectedTime && !canPlaceBooking(selectedDate,selectedTime,selectedType)){selectedTime=null;selectedLunchSlot=null;setResult("Ячейку уже заняли. Выберите другую.",true);}
-        renderBoard();
-        if(document.getElementById("lunchesModal")?.classList.contains("open")) renderLunchExcel();
-        if (allModal.classList.contains("open")) renderAllBookings();
-        if (editModal.classList.contains("open") && editingBooking){
-          const fresh = bookingById(editingBooking.id);
-          if (fresh) editingBooking = fresh;
-          renderEditTimeOptions(editDateEl.value, editingBooking.id, editTimeEl.value, bookingTypeOf(editingBooking));
-          if (editTimeEl.querySelector(`option[value="${editTimeEl.value}"]`)?.disabled){
-            editTimeEl.value = editingBooking.time;
-          }
-          renderEditHistory(editingBooking);
-          applySupervisorRestrictions();
+        const first=firstSnapshot || !dataReady;firstSnapshot=false;
+        const wasServerReady=dayServerReady;
+        dayServerReady=!snap.metadata.fromCache && !snap.metadata.hasPendingWrites;dayError=null;
+        // An empty cache on first load is not proof that the server schedule is empty.
+        const changes=(first || snap.docChanges().length>0) && !(!dataReady && snap.metadata.fromCache && snap.empty);
+        if(changes){
+          const list=[];
+          snap.forEach(doc=>{const d=doc.data();if(d?.bookedBy)list.push(normalizedBooking(d,doc.id));});
+          bookingsCache=[...bookingsCache.filter(b=>b.date!==date),...list];
+          dataReady=true;
         }
-        setStatus(true);
-      }, err => {
-        console.error(err);
-        dataReady=false;setStatus(false);
-        boardEl.innerHTML='<div class="loading-board">Не удалось загрузить график. Обновите страницу.</div>';
-        updateCounts();
+        updateConnectionStatus();
+        if(changes || dayServerReady!==wasServerReady){
+          renderBoard();
+          if(document.getElementById("lunchesModal")?.classList.contains("open")) renderLunchExcel();
+          if(allModal.classList.contains("open"))renderAllBookings();
+          refreshOpenEditModal();
+        }
+      },err=>{
+        if(epoch!==subscriptionEpoch)return;
+        console.error(err);dayError=err;dayServerReady=false;unsub=null;
+        updateConnectionStatus();renderBoard();scheduleConnectionRetry(err);
       });
     }
 
@@ -2290,7 +2504,7 @@
       if(!editingBooking || !editDateEl.value)return;
       const date=editDateEl.value, epoch=++editEpoch, oldTime=editTimeEl.value;
       const submit=editForm.querySelector('button[type="submit"]');
-      editTimeEl.disabled=true;submit.disabled=true;
+      editDateLoading=true;editTimeEl.disabled=true;submit.disabled=true;
       try{
         if(date!==selectedDate){
           const snap=await db.collection(collectionName).where("date","==",date).get();
@@ -2300,10 +2514,12 @@
         }
         if(epoch!==editEpoch || !editingBooking)return;
         renderEditTimeOptions(date,editingBooking.id,oldTime,bookingTypeOf(editingBooking));
-        applySupervisorRestrictions();
       }catch(err){
         if(epoch!==editEpoch)return;
+        editTimeEl.value="";
         document.getElementById("editError").textContent="Не удалось загрузить выбранный день.";
+      }finally{
+        if(epoch===editEpoch){editDateLoading=false;applySupervisorRestrictions();}
       }
     });
 
@@ -2353,6 +2569,7 @@
         if (session.rowEl) session.rowEl.classList.remove("dragging");
         clearDropTargets();
         showTrash(false);
+        renderBoard();
 
         if (!active || !booking || !target) return;
 
@@ -2376,6 +2593,7 @@
         document.body.classList.remove("dragging-booking");
         clearDropTargets();
         showTrash(false);
+        renderBoard();
       });
     }
 
@@ -2402,28 +2620,45 @@
         } finally {
           dragBookingId = null;
           showTrash(false);
+          renderBoard();
         }
       });
     }
 
-    async function init(){
-      selectedDate = todayISO();
-      currentMonth = new Date();
-      renderCalendar();
-      selectedDateLabel.textContent = selectedDate;
-      setSelectedType(selectedType);
-      applySupervisorRestrictions();
-      try {
+    async function connectAuth(){
+      if(authStarting || authReady || navigator.onLine===false)return;
+      authStarting=true;authError=null;updateConnectionStatus();
+      try{
         await firebase.auth().signInAnonymously();
-        authReady=true;
-        subscribeSeniorSettings();
-        subscribe();
-      } catch (err) {
-        console.error('Ошибка подключения к тестовой базе:', err);
-        setStatus(false);
-        boardEl.innerHTML='<div class="loading-board">Не удалось подключиться. Обновите страницу.</div>';
-        updateCounts();
-      }
+        authReady=true;authError=null;
+        subscribeSeniorSettings();subscribe();
+      }catch(err){
+        console.error("Ошибка подключения к базе:",err);authError=err;authReady=false;
+        updateConnectionStatus();renderBoard();scheduleConnectionRetry(err);
+      }finally{authStarting=false;}
+    }
+
+    bookingSearchEl.addEventListener("input",updateBookingSearch);
+    clearSearchBtn.addEventListener("click",()=>{bookingSearchEl.value="";updateBookingSearch();bookingSearchEl.focus();});
+    currentTimeBtn.addEventListener("click",()=>{const current=currentBoardTime();if(current)jumpToTime(current.time);});
+    window.addEventListener("offline",()=>{
+      dayServerReady=false;settingsServerReady=false;
+      if(retryTimer){clearTimeout(retryTimer);retryTimer=null;}
+      if(reconnectWatchdog){clearTimeout(reconnectWatchdog);reconnectWatchdog=null;}
+      updateConnectionStatus();
+    });
+    window.addEventListener("online",()=>{
+      // Firestore normally retries its live streams automatically.
+      retryAttempts=0;retryDelay=3000;updateConnectionStatus();retryConnection();watchReconnection();
+    });
+    connectionRetryBtn.addEventListener("click",()=>retryConnection(true));
+    setInterval(updateCurrentTime,15000);
+    document.addEventListener("visibilitychange",()=>{if(!document.hidden)updateCurrentTime();});
+
+    function init(){
+      selectedDate=todayISO();currentMonth=new Date();renderCalendar();
+      selectedDateLabel.textContent=selectedDate;setSelectedType(selectedType);
+      updateConnectionStatus();void connectAuth();
     }
 
     init();
@@ -2441,6 +2676,7 @@
       <button class="button secondary" id="closeLunchesModalBtn" type="button">Закрыть</button>
     </div>
 
+    <p class="small-note" id="lunchConnectionNote" hidden>Показаны последние полученные данные; соединение восстанавливается.</p>
     <div class="lunch-table-scroll" tabindex="0" aria-label="График обедов, горизонтальная и вертикальная прокрутка">
       <table class="lunch-table" aria-label="Список обедов за выбранный день">
         <thead id="lunchTableHead"></thead>
