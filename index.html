@@ -1999,7 +1999,7 @@
             const selectedRow=slot.querySelector(`.type-row.free[data-type="${selectedType}"]${selectedLunchSlot?`[data-lunch-slot="${selectedLunchSlot}"]`:""}`);
             selectedRow?.classList.add("selected-row");
           }
-          if (lunchBookings.length >= 2 && !brk){
+          if (!lunchAllowed && !breakAllowed){
             slot.classList.add("booked");
           }
 
