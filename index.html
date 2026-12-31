@@ -977,6 +977,19 @@
   .role-row .role-badge.employee{background:#e9edf1;color:#526879}
   @media(max-width:500px){.role-person{width:100%}.role-name-line{gap:6px}}
   .profile-input{background:#f0f6fa!important;border-color:#dce9f1!important;letter-spacing:.01em;font-weight:650}
+  /* Keep native date controls inside their grid cell on Safari and other browsers. */
+  .edit-form .field{min-width:0}
+  .edit-form .field input,.edit-form .field select{min-width:0;max-width:100%;width:100%;height:45px;box-sizing:border-box}
+  .edit-form .field select{padding:0 12px;line-height:normal}
+  .edit-form input[type="date"]{display:block;min-inline-size:0;max-inline-size:100%}
+  @supports (-webkit-touch-callout:none){
+    .edit-form input[type="date"]{-webkit-appearance:none;appearance:none}
+    .edit-form input[type="date"]::-webkit-date-and-time-value{margin:0;min-width:0;text-align:left}
+  }
+  .guest-account-hint{margin:0;font-size:12px;line-height:1.55;color:var(--muted)}
+  .guest-account-hint button{border:0;background:none;color:var(--primary);font:inherit;font-weight:650;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px;white-space:normal}
+  .guest-account-hint button:focus-visible{outline:2px solid #81b9de;outline-offset:2px;border-radius:2px}
+
   @media(max-width:600px){.top-actions{width:auto;max-width:100%;justify-content:flex-end;margin-left:auto;flex-wrap:wrap}.top-actions .button,.top-actions .pill{min-height:38px;font-size:12px;padding:8px 10px}.account-pill{min-height:38px}#accountName{max-width:145px}.guest-panel{margin-top:7vh;padding:25px 20px}.guest-actions .button{width:100%;font-size:13px}.auth-card{max-height:calc(100dvh - 20px);padding:20px 20px}.auth-form{gap:10px}.auth-brand{margin-bottom:13px}.auth-card .auth-sub{margin-bottom:14px}.auth-form small{font-size:11px}}
 </style>
 </head>
@@ -1074,6 +1087,7 @@
             
             <label for="name">Кто бронирует</label>
             <input id="name" class="profile-input" type="text" readonly autocomplete="off" maxlength="81" /><small id="bookingNameHint">Имя и фамилия из вашего аккаунта</small>
+            <p class="guest-account-hint" id="guestAccountHint" hidden>Чтобы не вводить имя каждый раз, <button type="button" id="guestHintLogin">войдите</button> или <button type="button" id="guestHintRegister">зарегистрируйтесь</button>.</p>
           </div>
 
           <div class="field">
@@ -1130,7 +1144,7 @@
 
     </div>
     <div class="weather-credit" hidden>Погода: <a href="https://www.met.no/en" target="_blank" rel="noopener noreferrer">MET Norway</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, адаптировано</div>
-    <footer class="version-note">Версия 2026.12.31-1</footer>
+    <footer class="version-note">Версия 2026.12.31-2</footer>
   </div>
 
   <div class="modal" id="editModal" aria-hidden="true">
@@ -3122,9 +3136,10 @@
       panel.hidden=!isOwner();toggle.checked=!freeMode;toggle.disabled=!isOwner()||!modeReady||modeSaving||!canMutate();
       document.getElementById("accessModeDescription").textContent=freeMode?"Свободный доступ: любой посетитель может указать имя.":"Регистрация и подтверждённый аккаунт обязательны.";
       document.getElementById("guestRegister").hidden=freeMode;
-      document.getElementById("loginDescription").textContent=freeMode?"Войдите в личный аккаунт. Настройки доступны владельцу и администраторам.":"Войдите в свой аккаунт, чтобы открыть график и управлять своими бронями.";
+      document.getElementById("loginDescription").textContent=freeMode?"Войдите в личный аккаунт, чтобы не вводить имя каждый раз. Настройки доступны владельцу и администраторам.":"Войдите в свой аккаунт, чтобы открыть график и управлять своими бронями.";
       document.getElementById("registerAccessNote").hidden=!freeMode;
       document.getElementById("staffLogin").hidden=!guestActive;
+      document.getElementById("guestAccountHint").hidden=!guestActive;
       document.getElementById("accountPill").hidden=guestActive;
       document.getElementById("logoutHeader").hidden=guestActive;
     }
@@ -3146,6 +3161,10 @@
     }
     A("requireAccountsToggle").addEventListener("change",()=>void changeAccessMode());
     A("staffLogin").addEventListener("click",e=>{lastAuthTrigger=e.currentTarget;settingsLoginRequested=true;showAuth("login");});
+    for(const [id,page] of [["guestHintLogin","login"],["guestHintRegister","register"]]) A(id).addEventListener("click",e=>{
+      if(!guestActive || !freeMode)return;
+      lastAuthTrigger=e.currentTarget;settingsLoginRequested=false;showAuth(page);
+    });
     function showAuth(page,message='',error=false){
       authPage=page;
       A("authGate").querySelectorAll(".password-toggle[aria-pressed=true]").forEach(b=>b.click());
