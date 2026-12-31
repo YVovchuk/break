@@ -1027,7 +1027,7 @@
         <div class="auth-alternate"><p>Ещё нет аккаунта?</p><button class="button secondary" type="button" data-auth-page="register">Создать аккаунт</button></div>
       </section>
       <section id="authRegister" hidden>
-        <h1>Создать аккаунт в SD Break</h1><p class="auth-sub">Укажите настоящие имя и фамилию. В графике они будут отображаться в этом же порядке.</p><p class="auth-note" id="registerAccessNote" hidden>Аккаунт не даёт прав администратора автоматически. Их назначает владелец сайта.</p>
+        <h1>Создать аккаунт в SD Break</h1><p class="auth-sub">Укажите настоящие имя и фамилию. В графике они будут отображаться в этом же порядке.</p>
         <form class="auth-form" id="registerForm">
           <div class="auth-field-row"><div class="field"><label for="regFirst">Имя</label><input id="regFirst" placeholder="Введите имя" autocomplete="given-name" maxlength="40" required></div><div class="field"><label for="regLast">Фамилия</label><input id="regLast" placeholder="Введите фамилию" autocomplete="family-name" maxlength="40" required></div></div>
           <div class="field"><label for="regEmail">Электронная почта</label><input id="regEmail" type="email" placeholder="Введите почту" autocomplete="email" required><small>Можно использовать любую электронную почту.</small></div>
@@ -1144,7 +1144,7 @@
 
     </div>
     <div class="weather-credit" hidden>Погода: <a href="https://www.met.no/en" target="_blank" rel="noopener noreferrer">MET Norway</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, адаптировано</div>
-    <footer class="version-note">Версия 2026.12.31-2</footer>
+    <footer class="version-note">Версия 2026.12.31-3</footer>
   </div>
 
   <div class="modal" id="editModal" aria-hidden="true">
@@ -3137,7 +3137,6 @@
       document.getElementById("accessModeDescription").textContent=freeMode?"Свободный доступ: любой посетитель может указать имя.":"Регистрация и подтверждённый аккаунт обязательны.";
       document.getElementById("guestRegister").hidden=freeMode;
       document.getElementById("loginDescription").textContent=freeMode?"Войдите в личный аккаунт, чтобы не вводить имя каждый раз. Настройки доступны владельцу и администраторам.":"Войдите в свой аккаунт, чтобы открыть график и управлять своими бронями.";
-      document.getElementById("registerAccessNote").hidden=!freeMode;
       document.getElementById("staffLogin").hidden=!guestActive;
       document.getElementById("guestAccountHint").hidden=!guestActive;
       document.getElementById("accountPill").hidden=guestActive;
