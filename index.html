@@ -1005,7 +1005,7 @@
       <div class="brand auth-brand"><div class="logo" aria-hidden="true">SD</div><div><b>SD Break</b><span>График перерывов и обедов</span></div></div>
       <section id="authLoading"><h1>Проверяем вход…</h1><p class="auth-sub">Подождите немного.</p></section>
       <section id="authLogin" hidden>
-        <h1>Вход в SD Break</h1><p class="auth-sub" id="loginDescription">Войдите в свой аккаунт, чтобы открыть график и управлять своими бронями.</p>
+        <h1>Вход в SD Break</h1>
         <form class="auth-form" id="loginForm">
           <div class="field"><label for="loginEmail">Электронная почта</label><input id="loginEmail" type="email" placeholder="Введите почту" autocomplete="email" required></div>
           <div class="field"><label for="loginPassword">Пароль</label><input id="loginPassword" type="password" placeholder="Введите пароль" autocomplete="current-password" required><div class="forgot-position"><button class="text-btn" type="button" data-auth-page="reset">Забыли пароль?</button></div></div>
@@ -1131,7 +1131,7 @@
 
     </div>
     <div class="weather-credit" hidden>Погода: <a href="https://www.met.no/en" target="_blank" rel="noopener noreferrer">MET Norway</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, адаптировано</div>
-    <footer class="version-note">Версия 2026.12.31-4</footer>
+    <footer class="version-note">Версия 2026.12.31-5</footer>
   </div>
 
   <div class="modal" id="editModal" aria-hidden="true">
@@ -3147,7 +3147,6 @@
       panel.hidden=!isOwner();toggle.checked=!freeMode;toggle.disabled=!isOwner()||!modeReady||modeSaving||!canMutate();
       document.getElementById("accessModeDescription").textContent=freeMode?"Свободный доступ: любой посетитель может указать имя.":"Регистрация и подтверждённый аккаунт обязательны.";
       document.getElementById("guestRegister").hidden=freeMode;
-      document.getElementById("loginDescription").textContent=freeMode?"Войдите в личный аккаунт, чтобы не вводить имя каждый раз.":"Войдите в свой аккаунт, чтобы открыть график и управлять своими бронями.";
       document.getElementById("staffLogin").hidden=!guestActive;
       document.getElementById("guestAccountHint").hidden=!guestActive;
       document.getElementById("bookingNameHint").hidden=guestActive;
