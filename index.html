@@ -837,7 +837,7 @@
   .auth-card{width:min(100%,480px);padding:30px 32px;background:#fff;border:1px solid #d5e0e9;border-radius:20px;box-shadow:0 18px 65px #163c581a}
   .auth-brand{display:flex;align-items:center;gap:12px;margin-bottom:26px}
   .auth-card h1{font-size:26px;letter-spacing:-.03em;color:#17374e;line-height:1.15;margin:0 0 8px}
-  #authLogin h1{margin-bottom:20px}
+  #authLogin h1,#authRegister h1{margin-bottom:20px}
   .auth-card .auth-sub{color:#5d7182;font-size:14px;line-height:1.5;margin:0 0 18px}
   .auth-form{display:grid;gap:14px}.auth-form .field{display:grid;gap:6px}
   .auth-form label{font-size:13px;font-weight:650;color:#253f53}
@@ -1006,11 +1006,11 @@
         <div class="auth-alternate"><p>Ещё нет аккаунта?</p><button class="button secondary" type="button" data-auth-page="register">Создать аккаунт</button></div>
       </section>
       <section id="authRegister" hidden>
-        <h1>Создать аккаунт в SD Break</h1><p class="auth-sub">Укажите настоящие имя и фамилию.</p>
+        <h1>Создать аккаунт в SD Break</h1>
         <form class="auth-form" id="registerForm">
           <div class="auth-field-row"><div class="field"><label for="regFirst">Имя</label><input id="regFirst" placeholder="Введите имя" autocomplete="given-name" maxlength="40" required></div><div class="field"><label for="regLast">Фамилия</label><input id="regLast" placeholder="Введите фамилию" autocomplete="family-name" maxlength="40" required></div></div>
-          <div class="field"><label for="regEmail">Электронная почта</label><input id="regEmail" type="email" placeholder="Введите почту" autocomplete="email" required><small>Можно использовать любую электронную почту.</small></div>
-          <div class="field"><label for="regPassword">Пароль</label><input id="regPassword" type="password" placeholder="Придумайте пароль" autocomplete="new-password" minlength="8" required><small>Не менее 8 символов.</small></div>
+          <div class="field"><label for="regEmail">Электронная почта</label><input id="regEmail" type="email" placeholder="Введите почту" autocomplete="email" required></div>
+          <div class="field"><label for="regPassword">Пароль</label><input id="regPassword" type="password" placeholder="Придумайте пароль" autocomplete="new-password" minlength="8" required></div>
           <div class="field"><label for="regConfirm">Повторите пароль</label><input id="regConfirm" type="password" placeholder="Повторите пароль" autocomplete="new-password" minlength="8" required></div>
           <button type="submit" class="button primary">Зарегистрироваться</button>
         </form>
@@ -1029,7 +1029,7 @@
       </section>
       <section id="authNewPassword" hidden>
         <h1>Новый пароль</h1><p class="auth-sub">Придумайте новый пароль для своего аккаунта SD Break.</p>
-        <form class="auth-form" id="newPasswordForm"><div class="field"><label for="newPassword">Новый пароль</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password" placeholder="Придумайте новый пароль" required><small>Не менее 8 символов.</small></div><div class="field"><label for="newPasswordConfirm">Повторите пароль</label><input id="newPasswordConfirm" placeholder="Повторите пароль" type="password" minlength="8" autocomplete="new-password" required></div><button class="button primary" type="submit">Сохранить новый пароль</button></form><div class="auth-links"><button class="text-btn" type="button" data-auth-page="login">Вернуться ко входу</button></div>
+        <form class="auth-form" id="newPasswordForm"><div class="field"><label for="newPassword">Новый пароль</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password" placeholder="Придумайте новый пароль" required></div><div class="field"><label for="newPasswordConfirm">Повторите пароль</label><input id="newPasswordConfirm" placeholder="Повторите пароль" type="password" minlength="8" autocomplete="new-password" required></div><button class="button primary" type="submit">Сохранить новый пароль</button></form><div class="auth-links"><button class="text-btn" type="button" data-auth-page="login">Вернуться ко входу</button></div>
       </section>
       <section id="authBlocked" hidden><h1>Доступ закрыт</h1><p class="auth-sub" id="blockedMessage">Ваш аккаунт заблокирован. Обратитесь к владельцу сайта.</p><div class="auth-form"><button class="button secondary" type="button" data-auth-exit>Выйти</button></div></section>
       <section id="authComplete" hidden>
@@ -1123,7 +1123,7 @@
 
     </div>
     <div class="weather-credit" hidden>Погода: <a href="https://www.met.no/en" target="_blank" rel="noopener noreferrer">MET Norway</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, адаптировано</div>
-    <footer class="version-note">Версия 2026.12.31-10</footer>
+    <footer class="version-note">Версия 2026.12.31-11</footer>
   </div>
 
   <div class="modal" id="editModal" aria-hidden="true">
