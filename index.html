@@ -897,7 +897,7 @@
   #scheduleWrap .right .slot:not(.selected-slot):not(.booked){background:rgba(255,255,255,.46)}
   #scheduleWrap .right .type-row.free:not(.selected-row):not(:hover):not(:focus-visible){background:rgba(243,246,248,.63)}
   @media(max-width:760px){#scheduleWrap .right>.schedule-art svg{width:min(420px,96%);top:max(0px,calc(100dvh - min(280px,64cqw)))}}
-  #logoutHeader{min-height:40px;white-space:nowrap;flex-shrink:0}
+  #loginHeader,#logoutHeader{min-height:40px;white-space:nowrap;flex-shrink:0}
   .auth-foot{margin-top:14px}
   @media(max-width:520px){.guest-panel{margin-top:8vh;padding:28px 18px}.auth-shell{padding:10px;place-items:center}.auth-card{padding:22px 18px;max-height:calc(100dvh - 20px);border-radius:16px}.auth-brand{margin-bottom:14px}.auth-card h1{font-size:22px}.auth-form{gap:11px}}
 
@@ -909,7 +909,7 @@
   .top-actions .pill{min-height:40px;border-radius:11px;background:#fff;border:1px solid #d6e1ea}
   .account-pill{min-height:40px;padding:5px 9px;gap:7px;border-radius:11px}
   #accountName{max-width:180px}.role-badge{background:#e5f1fb;color:#195a87}
-  #logoutHeader{color:#37566e;border-color:#d6e1ea;background:#fff}
+  #loginHeader,#logoutHeader{color:#37566e;border-color:#d6e1ea;background:#fff}
   .guest-panel{margin-top:11vh;padding:40px 42px;max-width:720px}
   .guest-actions{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
   .guest-actions .button{min-height:44px;border-radius:11px}
@@ -1051,8 +1051,9 @@
       <div class="top-actions"><div class="pill" id="dbState" role="status"><span class="dot pending"></span>Подключение…</div>
         <div class="account-pill" id="accountPill"><span id="accountName"></span><small class="role-badge" id="accountRole" hidden></small></div>
         <button class="button ghost supervisor-trigger" id="supervisorBtn" type="button" hidden>Настройки</button>
-        <a class="button ghost supervisor-trigger" href="https://time.rolf.ru/rolftech/messages/@yury" target="_blank" rel="noopener noreferrer">Поддержка</a>
         <button class="button ghost supervisor-trigger" id="staffLogin" type="button" hidden>Настройки</button>
+        <a class="button ghost supervisor-trigger" href="https://time.rolf.ru/rolftech/messages/@yury" target="_blank" rel="noopener noreferrer">Поддержка</a>
+        <button class="button ghost supervisor-trigger" id="loginHeader" type="button" hidden>Войти</button>
         <button class="button ghost supervisor-trigger" id="logoutHeader" type="button" data-auth-exit>Выйти</button>
       </div>
     </div>
@@ -1122,7 +1123,7 @@
 
     </div>
     <div class="weather-credit" hidden>Погода: <a href="https://www.met.no/en" target="_blank" rel="noopener noreferrer">MET Norway</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, адаптировано</div>
-    <footer class="version-note">Версия 2026.12.31-8</footer>
+    <footer class="version-note">Версия 2026.12.31-9</footer>
   </div>
 
   <div class="modal" id="editModal" aria-hidden="true">
@@ -3142,6 +3143,7 @@
       document.getElementById("guestAccountHint").hidden=!guestActive;
       document.getElementById("bookingNameHint").hidden=guestActive;
       document.getElementById("accountPill").hidden=guestActive;
+      document.getElementById("loginHeader").hidden=!guestActive;
       document.getElementById("logoutHeader").hidden=guestActive;
     }
     async function changeAccessMode(){
@@ -3162,7 +3164,7 @@
     }
     A("requireAccountsToggle").addEventListener("change",()=>void changeAccessMode());
     A("staffLogin").addEventListener("click",e=>{lastAuthTrigger=e.currentTarget;settingsLoginRequested=true;showAuth("login");});
-    for(const [id,page] of [["guestHintLogin","login"],["guestHintRegister","register"]]) A(id).addEventListener("click",e=>{
+    for(const [id,page] of [["guestHintLogin","login"],["guestHintRegister","register"],["loginHeader","login"]]) A(id).addEventListener("click",e=>{
       if(!guestActive || !freeMode)return;
       lastAuthTrigger=e.currentTarget;settingsLoginRequested=false;showAuth(page);
     });
