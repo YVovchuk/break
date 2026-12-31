@@ -662,13 +662,6 @@
       flex-wrap:wrap;
     }
     .edit-form .actions .button{flex:1}
-    .edit-help{
-      grid-column:1/-1;
-      color:var(--muted);
-      font-size:11px;
-      line-height:1.5;
-      margin-top:-4px;
-    }
     .edit-history{
       grid-column:1/-1;
       border:1px solid rgba(17,24,39,.08);
@@ -689,12 +682,6 @@
       font-size:14px;
       letter-spacing:-.02em;
       margin:0;
-    }
-    .edit-history-head p{
-      margin:4px 0 0;
-      color:var(--muted);
-      font-size:11px;
-      line-height:1.4;
     }
     .history-list{
       display:grid;
@@ -1038,7 +1025,7 @@
         <div class="auth-alternate"><p>Уже есть аккаунт?</p><button class="button secondary" type="button" data-auth-page="login">Войти</button></div>
       </section>
       <section id="authVerify" hidden>
-        <h1>Подтвердите почту в SD Break</h1><p class="auth-sub">Мы отправили письмо для подтверждения регистрации в SD Break. Перейдите по ссылке в письме и вернитесь сюда.</p>
+        <h1>Подтвердите почту в SD Break</h1><p class="auth-sub">Перейдите по ссылке из письма и вернитесь сюда.</p>
         <div class="auth-note" id="verifyAddress"></div>
         <div class="auth-form"><button class="button primary" id="checkVerification" type="button">Я подтвердил почту</button><button class="button secondary" id="resendVerification" type="button">Отправить письмо ещё раз</button></div>
         <div class="auth-links"><button class="text-btn" type="button" data-auth-exit>Выйти</button></div>
@@ -1144,7 +1131,7 @@
 
     </div>
     <div class="weather-credit" hidden>Погода: <a href="https://www.met.no/en" target="_blank" rel="noopener noreferrer">MET Norway</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, адаптировано</div>
-    <footer class="version-note">Версия 2026.12.31-3</footer>
+    <footer class="version-note">Версия 2026.12.31-4</footer>
   </div>
 
   <div class="modal" id="editModal" aria-hidden="true">
@@ -1172,12 +1159,11 @@
           <select id="editTime"></select>
         </div>
         <p class="modal-connection-note" id="editConnectionNote" role="status" hidden>Нет актуального соединения. Сохранение и удаление пока недоступны.</p>
-        <div class="edit-error" id="editError" role="alert"></div><div class="edit-help">Карандаш открывает редактирование. Перетаскивание слота переносит бронь в другую ячейку без открытия формы.</div>
+        <div class="edit-error" id="editError" role="alert"></div>
         <div class="edit-history">
           <div class="edit-history-head">
             <div>
               <h3>История изменений</h3>
-              <p>Последние действия по этой брони</p>
             </div>
           </div>
           <div class="history-list" id="editHistoryList"></div>
@@ -1229,7 +1215,6 @@
       <div class="modal-head">
         <div>
           <h2>Настройки</h2>
-          <p>Права доступа действуют в рамках вашего личного аккаунта.</p>
         </div>
         <button class="button secondary" id="closeSupervisorModalBtn" type="button">Закрыть</button>
       </div>
@@ -1851,6 +1836,32 @@
       },12000);
     }
 
+    const BOOKING_MESSAGES = new Set([
+      "Нет актуального соединения с базой. Дождитесь восстановления связи.",
+      "Проверьте имя, дату и время.",
+      "Запись доступна только от своего имени.",
+      "Запись уже удалена.",
+      "Редактирование и перенос отключены в настройках.",
+      "Нельзя менять чужую запись.",
+      "Имя сотрудника при переносе не меняется.",
+      "Этот сотрудник уже записан на обед или перерыв в это время.",
+      "На это время уже есть перерыв.",
+      "Все обеды на это время заняты.",
+      "Эта ячейка уже недоступна.",
+      "Этот перерыв уже недоступен.",
+      "Нельзя удалить чужую запись.",
+      "Удаление отключено в настройках.",
+    ]);
+    function bookingError(error, fallback){
+      const code=String(error?.code||"").split("/").pop();
+      if(["permission-denied","unauthenticated"].includes(code))return "Действие недоступно. Проверьте вход и попробуйте снова.";
+      if(["unavailable","network-request-failed","deadline-exceeded","cancelled","internal"].includes(code))return "Не удалось связаться с сайтом. Проверьте подключение и повторите попытку.";
+      if(code==="resource-exhausted")return "Сайт временно перегружен. Попробуйте позже.";
+      if(["aborted","already-exists","failed-precondition"].includes(code))return "Расписание изменилось. Обновите страницу и попробуйте снова.";
+      if(!code && BOOKING_MESSAGES.has(error?.message))return error.message;
+      return fallback;
+    }
+
     function requireConnection(){
       if(!canMutate()) throw new Error("Нет актуального соединения с базой. Дождитесь восстановления связи.");
     }
@@ -2305,7 +2316,7 @@
         await saveRecord({name,date,time,type,requestedLunchSlot});
         setResult(`<b>Запись подтверждена.</b><br>${escapeHtml(name)} · ${escapeHtml(bookingTypes[type].label)} · <b>${time}</b> · ${date}`);
         if(selectedDate===date && selectedTime===time){ selectedTime=null; selectedLunchSlot=null; }
-      } catch(err){setResult(err?.message || "Не удалось сохранить запись.",true);}
+      } catch(err){setResult(bookingError(err, "Не удалось сохранить запись."),true);}
       finally{busy=false;renderBoard();}
 
     }
@@ -2356,7 +2367,7 @@
         selectDate(date);
         setResult(`<b>Бронь сохранена.</b><br>${escapeHtml(name)} теперь записан(а) на <b>${escapeHtml(date)}</b> в <b>${escapeHtml(time)}</b>.`);
       } catch (err){
-        editError.textContent = err?.message || "Не удалось обновить бронь.";
+        editError.textContent = bookingError(err, "Не удалось обновить бронь.");
       } finally {busy=false;applySupervisorRestrictions();updateCounts();}
     }
 
@@ -2404,7 +2415,7 @@
       if(busy || editingUnavailable || !canMutate() || editingBooking?.id!==booking.id) return;
       busy=true;
       try{await deleteBookingById(booking.id);}
-      catch(err){document.getElementById("editError").textContent=err?.message || "Не удалось удалить бронь.";}
+      catch(err){document.getElementById("editError").textContent=bookingError(err, "Не удалось удалить бронь.");}
       finally{busy=false;updateCounts();}
     }
 
@@ -2452,7 +2463,7 @@
         selectDate(targetDate);
         setResult(`<b>Перенос выполнен.</b><br>${escapeHtml(booking.bookedBy || "Бронь")} перемещён(а) на <b>${escapeHtml(targetDate)}</b> в <b>${escapeHtml(targetTime)}</b>.`);
       } catch (err){
-        setResult(err?.message || "Не удалось перенести бронь.", true);
+        setResult(bookingError(err, "Не удалось перенести бронь."), true);
       }
     }
 
@@ -2910,7 +2921,7 @@
             await moveBookingToTarget(target.date, target.time, booking.id);
           }
         } catch (err){
-          setResult(err?.message || "Не удалось выполнить действие.", true);
+          setResult(bookingError(err, "Не удалось выполнить действие."), true);
         }
       });
 
@@ -2945,7 +2956,7 @@
           await deleteBookingById(dragBookingId);
           setResult("Запись удалена через корзину.");
         } catch (err){
-          setResult(err?.message || "Не удалось удалить запись.", true);
+          setResult(bookingError(err, "Не удалось удалить запись."), true);
         } finally {
           dragBookingId = null;
           showTrash(false);
@@ -3136,9 +3147,10 @@
       panel.hidden=!isOwner();toggle.checked=!freeMode;toggle.disabled=!isOwner()||!modeReady||modeSaving||!canMutate();
       document.getElementById("accessModeDescription").textContent=freeMode?"Свободный доступ: любой посетитель может указать имя.":"Регистрация и подтверждённый аккаунт обязательны.";
       document.getElementById("guestRegister").hidden=freeMode;
-      document.getElementById("loginDescription").textContent=freeMode?"Войдите в личный аккаунт, чтобы не вводить имя каждый раз. Настройки доступны владельцу и администраторам.":"Войдите в свой аккаунт, чтобы открыть график и управлять своими бронями.";
+      document.getElementById("loginDescription").textContent=freeMode?"Войдите в личный аккаунт, чтобы не вводить имя каждый раз.":"Войдите в свой аккаунт, чтобы открыть график и управлять своими бронями.";
       document.getElementById("staffLogin").hidden=!guestActive;
       document.getElementById("guestAccountHint").hidden=!guestActive;
+      document.getElementById("bookingNameHint").hidden=guestActive;
       document.getElementById("accountPill").hidden=guestActive;
       document.getElementById("logoutHeader").hidden=guestActive;
     }
@@ -3246,7 +3258,6 @@
         if(!freeMode){await auth.signOut();showGuest();return;}
         guestActive=true;activeUid=user.uid;authReady=true;authError=null;
         nameEl.value="";nameEl.readOnly=false;nameEl.classList.remove("profile-input");nameEl.placeholder="Введите имя";
-        A("bookingNameHint").textContent="Введите имя сотрудника.";
         showSchedule();renderAccessMode();subscribeSeniorSettings();subscribe();return;
       }
       authStarting=true;authError=null;
