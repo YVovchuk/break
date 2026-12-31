@@ -885,9 +885,9 @@
   #guestWrap .top-actions{margin-left:auto}
   #guestWrap{position:relative;isolation:isolate;min-height:calc(100dvh - 40px)}
   #guestWrap>.top,#guestWrap>.guest-panel{position:relative;z-index:1}
-  .season-scene{position:absolute;bottom:0;right:0;width:min(570px,53vw);height:auto;max-height:48vh;pointer-events:none;user-select:none;z-index:0;overflow:visible}
-  @media(max-width:760px){.season-scene{width:min(420px,85vw);max-height:36vh;opacity:.74}}
-  @media(max-height:560px){.season-scene{opacity:.45;max-height:38vh}}
+  .season-scene{position:fixed;bottom:0;right:0;width:min(570px,53vw,72vh);height:auto;pointer-events:none;user-select:none;z-index:0;overflow:visible}
+  @media(max-width:760px){.season-scene{width:min(420px,85vw,54vh);opacity:.74}}
+  @media(max-height:560px){.season-scene{opacity:.45;max-width:57vh}}
   .weather-credit{text-align:right;color:#60798c;font-size:10px;margin-top:6px}.weather-credit a{color:inherit}.guest-credit{position:absolute;bottom:0;right:0;z-index:2}
   #scheduleWrap .right{position:relative;isolation:isolate}
   #scheduleWrap .right>.schedule-art{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:clip;border-radius:inherit;container-type:inline-size}
@@ -1123,7 +1123,7 @@
 
     </div>
     <div class="weather-credit" hidden>Погода: <a href="https://www.met.no/en" target="_blank" rel="noopener noreferrer">MET Norway</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, адаптировано</div>
-    <footer class="version-note">Версия 2026.12.31-9</footer>
+    <footer class="version-note">Версия 2026.12.31-10</footer>
   </div>
 
   <div class="modal" id="editModal" aria-hidden="true">
@@ -1243,7 +1243,7 @@
           <label class="admin-toggle">
             <div>
               <strong>Разрешить сотрудникам менять и удалять свои записи</strong>
-              <span>Если выключить, изменять и удалять записи смогут только пользователи с правами администратора.</span>
+              <span>Если выключить, изменять и удалять записи смогут только пользователи с правами старшего смены.</span>
             </div>
             <input type="checkbox" id="lockEditsToggle" />
           </label>
@@ -1494,7 +1494,7 @@
 
     async function saveSeniorSettings(settings){
       requireConnection();
-      if(!isAdmin())throw new Error("Нет прав администратора.");
+      if(!isAdmin())throw new Error("Нет прав старшего смены.");
       await seniorSettingsDocRef.set(settings);
     }
 
@@ -1584,7 +1584,7 @@
         label.className="role-person";nameLine.className="role-name-line";
         const role=rosterRoles.get(row.uid)||"employee";
         const badge=document.createElement("span");badge.className="role-badge"+(role==="employee"?" employee":"");
-        badge.textContent=role==="owner"?"Владелец":role==="admin"?"Администратор":"Сотрудник";
+        badge.textContent=role==="owner"?"Владелец":role==="admin"?"Старший смены":"Сотрудник";
         name.textContent=row.fullName;nameLine.append(name,badge);
         const status=rosterAccess.get(row.uid);
         if(status==="blocked"){const marker=document.createElement("span");marker.className="role-badge access-blocked";marker.textContent="Заблокирован";nameLine.append(marker);}
@@ -1596,7 +1596,7 @@
         if(isOwner()&&role!=="owner"){
           const actions=document.createElement("div");actions.className="role-actions";
           const button=document.createElement("button");button.type="button";button.className="button secondary";
-          button.textContent=role==="admin"?"Снять права администратора":"Дать права администратора";
+          button.textContent=role==="admin"?"Снять права старшего смены":"Дать права старшего смены";
           button.setAttribute("aria-label",button.textContent+" — "+row.fullName);button.setAttribute("aria-pressed",String(role==="admin"));
           button.disabled=roleSaving.has(row.uid)||(status==="blocked"&&role!=="admin");
           button.addEventListener("click",async()=>{
@@ -1606,7 +1606,7 @@
             try{
               const ref=db.collection("employee_roles").doc(row.uid);
               if(role==="admin")await ref.delete();else await ref.set({level:"admin"});
-              notice.textContent=role==="admin"?"Права администратора сняты.":"Права администратора выданы.";
+              notice.textContent=role==="admin"?"Права старшего смены сняты.":"Права старшего смены выданы.";
             }catch(e){notice.textContent="Не удалось изменить права. Повторите попытку.";}
             finally{roleSaving.delete(row.uid);renderRoster();}
           });
@@ -1627,7 +1627,7 @@
       const dialog=document.getElementById("accessConfirmDialog");if(dialog.open)return;
       const verb=kind==="unblock"?"Разблокировать":kind==="remove"?"Удалить":"Заблокировать";
       document.getElementById("accessConfirmTitle").textContent=verb+" сотрудника?";
-      document.getElementById("accessConfirmMessage").textContent=kind==="remove"?"Сотрудник исчезнет из списка, потеряет доступ к графику и права администратора. Старые записи сохранятся.":kind==="block"?"Сотрудник потеряет доступ к графику, права администратора будут сняты. Его записи сохранятся.":"Сотруднику снова будет доступен график с обычными правами.";
+      document.getElementById("accessConfirmMessage").textContent=kind==="remove"?"Сотрудник исчезнет из списка, потеряет доступ к графику и права старшего смены. Старые записи сохранятся.":kind==="block"?"Сотрудник потеряет доступ к графику, права старшего смены будут сняты. Его записи сохранятся.":"Сотруднику снова будет доступен график с обычными правами.";
       document.getElementById("accessConfirmName").textContent=row.fullName;
       const confirm=document.getElementById("accessConfirmYes");confirm.textContent=verb;confirm.className="button "+(kind==="unblock"?"primary":"danger");
       dialog.returnValue="cancel";dialog.showModal();const accepted=await new Promise(resolve=>dialog.addEventListener("close",()=>resolve(dialog.returnValue==="confirm"),{once:true}));
@@ -1703,7 +1703,7 @@
     function applyRole(level){
       const previousRole=roleLevel;
       roleLevel=["owner","admin"].includes(level)?level:"employee";seniorUnlocked=isAdmin();
-      const badge=document.getElementById("accountRole");badge.hidden=!isAdmin();badge.textContent=isOwner()?"Владелец":"Администратор";
+      const badge=document.getElementById("accountRole");badge.hidden=!isAdmin();badge.textContent=isOwner()?"Владелец":"Старший смены";
       supervisorBtn.hidden=!isAdmin();
       if(!isAdmin()&&supervisorModal.classList.contains("open"))closeSupervisorModal();
       else if(isAdmin()&&previousRole!==roleLevel&&supervisorModal.classList.contains("open"))openSupervisorModal();
