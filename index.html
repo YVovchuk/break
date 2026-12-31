@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SD Break — график перерывов</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
@@ -787,7 +787,7 @@
     .button,.type-btn{min-height:40px;border-radius:10px;font-size:13px;font-family:inherit}
     .button.primary,.type-btn.active{background:#175c90;box-shadow:none}.button.secondary,.type-btn{background:#edf2f6;color:#30475b}
     .type-btn{min-width:0;padding:11px 8px}.type-toggle{flex-wrap:nowrap;gap:6px}
-    .button:disabled{opacity:.5;cursor:not-allowed;transform:none}.booking-action{display:grid;gap:9px}
+    .button:disabled{opacity:.5;cursor:not-allowed;transform:none}.booking-action{display:grid;gap:9px}.booking-controls{display:grid;gap:9px}
     .result{background:#eaf3fa;border:1px solid #d5e5f1;color:#234d6d;border-radius:10px;padding:12px;min-height:0;font-size:12px}
     .result.error{background:#fceff1;border-color:#f5ccd2}.edit-error{grid-column:1/-1;color:var(--danger);font-size:13px}.edit-error:empty{display:none}
     .right-head{margin:0 0 14px;align-items:flex-start}.right-head h2{text-transform:capitalize}.right-head p{font-size:12px;max-width:550px}
@@ -851,11 +851,204 @@
 .lunch-table .hour-start{border-left:2px solid #9db1c1}.lunch-table td.lunch-booked{background:#cfe9d8;color:#14532d;font-weight:800}
 .lunch-table .lunch-empty{font-weight:500;color:#64748b;font-size:12px}
 @media(max-width:600px){.lunch-table .lunch-name{min-width:126px;width:126px;max-width:150px}.lunch-table th,.lunch-table td{min-width:54px;padding:8px;height:40px;font-size:12px}}
+
+  /* Account screens, built in the existing SD Break visual language. */
+  [hidden]{display:none!important}
+  .auth-shell{min-height:calc(100vh - 36px);display:grid;place-items:center;padding:24px}
+  .auth-card{width:min(100%,480px);padding:30px 32px;background:#fff;border:1px solid #d5e0e9;border-radius:20px;box-shadow:0 18px 65px #163c581a}
+  .auth-brand{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+  .auth-card h1{font-size:26px;letter-spacing:-.03em;color:#17374e;line-height:1.15;margin:0 0 8px}
+  .auth-card .auth-sub{color:#5d7182;font-size:14px;line-height:1.5;margin:0 0 18px}
+  .auth-form{display:grid;gap:14px}.auth-form .field{display:grid;gap:6px}
+  .auth-form label{font-size:13px;font-weight:650;color:#253f53}
+  .auth-form input{width:100%;min-height:46px;padding:12px;border:1px solid #d2e0eb;border-radius:10px;background:#f8fafc;color:#15354b;font:inherit}
+  .auth-form input:focus{outline:2px solid #81b9de;outline-offset:1px}
+  .auth-form .button{width:100%;min-height:46px;font-size:14px}
+  .auth-links{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;margin-top:18px;padding-top:16px;border-top:1px solid #e6edf2;font-size:13px}
+  .auth-links .text-btn{font-size:13px;font-weight:650;padding:2px 0}
+  .auth-note{padding:10px 12px;border-radius:10px;background:#eaf3fa;color:#34546d;font-size:13px;line-height:1.5;margin:0 0 12px}
+  .auth-feedback{border-radius:8px;padding:10px 12px;margin-top:12px;font-size:13px;line-height:1.5;background:#e5f4e9;color:#216542}
+  .auth-feedback.error{background:#fff1f0;color:#a52e37}
+  .auth-field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .auth-foot{font-size:11px;color:#788b9a;text-align:center;margin:20px 0 0;letter-spacing:.02em}
+  .account-pill{display:flex;align-items:center;gap:8px;padding:8px 11px;background:#fff;border:1px solid #d5e0e9;border-radius:10px;color:#17374e;font-size:12px;font-weight:700;max-width:100%}
+  .account-pill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px}
+  .account-pill button{flex:none;padding:0 4px}
+  .profile-input{background:#eef4f7!important;color:#26465d!important;cursor:default}
+  @media(max-width:520px){.auth-shell{padding:4px;place-items:start center;padding-top:28px}.auth-card{padding:24px 20px;border-radius:17px}.auth-field-row{grid-template-columns:1fr}.auth-links{gap:10px}.auth-brand{margin-bottom:20px}}
+
+
+  .role-badge{font-size:11px;font-weight:700;color:#1c5d86;background:#e8f4fb;padding:5px 8px;border-radius:6px;white-space:nowrap}
+  .role-panel{border-top:1px solid #dfe7ed;padding-top:16px;margin-top:8px}
+  .role-panel h3{font-size:16px;color:#18384f;margin:0 0 7px}
+  .role-panel p{font-size:12px;color:#617684;line-height:1.55;margin:0 0 12px}
+  .role-list{display:grid;gap:6px;max-height:300px;overflow:auto}
+  .role-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border:1px solid #dfe7ed;background:#f6f9fb;border-radius:10px}
+  .role-row strong,.role-row small{display:block;overflow-wrap:anywhere}.role-row small{color:#64798b;font-size:12px;margin-top:3px}
+  .role-row button{white-space:nowrap;flex:none;padding:8px 10px;font-size:12px}
+  .role-row button[aria-pressed=true]{color:#a52e37}
+  .role-search{margin:0 0 10px;width:100%;padding:10px;border:1px solid #d5e0e9;border-radius:8px;background:#fff}
+  @media(max-width:500px){.role-row{align-items:flex-start;flex-direction:column}.role-row button{width:100%}}
+
+  .guest-panel{max-width:760px;margin:12vh auto 0;padding:40px 42px;text-align:center;border-radius:20px;background:#fff;border:1px solid #d5e0e9;box-shadow:0 12px 40px #19344a0b}
+  .guest-panel h1{font-size:clamp(23px,3vw,34px);color:#16394f;margin:6px 0 12px}
+  .guest-panel p{max-width:470px;margin:0 auto 22px;color:#597486;font-size:15px;line-height:1.55}
+  .guest-panel .button{min-width:180px}
+  .guest-icon{width:58px;height:58px;border-radius:16px;margin:0 auto 14px;display:grid;place-items:center;background:#e6f1f8;color:#175882}
+  .guest-icon svg{width:27px;height:27px}
+  .auth-shell{position:fixed;inset:0;min-height:0;z-index:1000;display:grid;align-items:center;justify-items:center;padding:20px;overflow:auto;background:#182c4066;backdrop-filter:blur(5px)}
+  .auth-card{position:relative;width:min(100%,450px);max-height:calc(100dvh - 40px);overflow:auto;padding:26px 28px;border-radius:18px;box-shadow:0 20px 70px #112c4055}
+  .auth-brand{margin-bottom:20px;padding-right:42px}
+  .auth-card h1{font-size:24px}
+  .auth-close{position:absolute;top:17px;right:17px;width:34px;height:34px;border:0;border-radius:9px;display:grid;place-items:center;background:#edf3f7;color:#496377;font-size:23px;cursor:pointer;line-height:1}
+  .auth-close:focus-visible{outline:2px solid #2973a5}
+  #guestWrap .top-actions{margin-left:auto}
+  #guestWrap{position:relative;isolation:isolate;min-height:calc(100dvh - 40px)}
+  #guestWrap>.top,#guestWrap>.guest-panel{position:relative;z-index:1}
+  .season-scene{position:absolute;bottom:0;right:0;width:min(570px,53vw);height:auto;max-height:48vh;pointer-events:none;user-select:none;z-index:0;overflow:visible}
+  @media(max-width:760px){.season-scene{width:min(420px,85vw);max-height:36vh;opacity:.74}}
+  @media(max-height:560px){.season-scene{opacity:.45;max-height:38vh}}
+  .weather-credit{text-align:right;color:#60798c;font-size:10px;margin-top:6px}.weather-credit a{color:inherit}.guest-credit{position:absolute;bottom:0;right:0;z-index:2}
+  #scheduleWrap .right{position:relative;isolation:isolate}
+  #scheduleWrap .right>.schedule-art{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:clip;border-radius:inherit;container-type:inline-size}
+  #scheduleWrap .right>.schedule-art svg{position:sticky;top:max(0px,calc(100dvh - min(380px,64cqw)));display:block;width:min(570px,96%);height:auto;margin-left:auto;user-select:none;opacity:.84}
+  #scheduleWrap .right>:not(.schedule-art){position:relative;z-index:1}
+  #scheduleWrap .right .band{background:rgba(245,248,250,.28)}
+  #scheduleWrap .right .slot:not(.selected-slot):not(.booked){background:rgba(255,255,255,.46)}
+  #scheduleWrap .right .type-row.free:not(.selected-row):not(:hover):not(:focus-visible){background:rgba(243,246,248,.63)}
+  @media(max-width:760px){#scheduleWrap .right>.schedule-art svg{width:min(420px,96%);top:max(0px,calc(100dvh - min(280px,64cqw)))}}
+  #logoutHeader{min-height:40px;white-space:nowrap;flex-shrink:0}
+  .auth-foot{margin-top:14px}
+  @media(max-width:520px){.guest-panel{margin-top:8vh;padding:28px 18px}.auth-shell{padding:10px;place-items:center}.auth-card{padding:22px 18px;max-height:calc(100dvh - 20px);border-radius:16px}.auth-brand{margin-bottom:14px}.auth-card h1{font-size:22px}.auth-form{gap:11px}}
+
+  /* Final visual pass: calm blue accent, consistent actions, readable form hierarchy. */
+  .top{gap:12px}.top-actions{gap:8px;align-items:center}
+  .top-actions .button{border-radius:11px;min-height:40px;padding:10px 14px;font-weight:650;font-size:13px;line-height:20px}
+  .top-actions .button.ghost{background:#fff;border:1px solid #d6e1ea}
+  .top-actions .button.ghost:hover{background:#f5f9fc;border-color:#a6c4d9}
+  .top-actions .pill{min-height:40px;border-radius:11px;background:#fff;border:1px solid #d6e1ea}
+  .account-pill{min-height:40px;padding:5px 9px 5px 5px;gap:7px;border-radius:11px}
+  .account-avatar{width:29px;height:29px;display:grid;place-items:center;flex:none;border-radius:9px;background:#dfeef8;color:#175882;font-size:11px;letter-spacing:.02em;font-weight:750}
+  #accountName{max-width:180px}.role-badge{background:#e5f1fb;color:#195a87}
+  #logoutHeader{color:#37566e;border-color:#d6e1ea;background:#fff}
+  .guest-panel{margin-top:11vh;padding:40px 42px;max-width:720px}
+  .guest-actions{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+  .guest-actions .button{min-height:44px;border-radius:11px}
+  .auth-card{width:min(100%,440px);padding:24px 28px;border-radius:21px}
+  .auth-brand{gap:10px;margin-bottom:20px}.auth-brand .logo{width:43px;height:43px;border-radius:13px;font-size:15px}
+  .auth-brand b{font-size:19px}.auth-brand span{font-size:11px}
+  .auth-card h1{font-size:24px;font-weight:750;line-height:1.2}
+  .auth-card .auth-sub{color:#647b8d;margin-bottom:20px;font-size:13px;line-height:1.55}
+  .auth-form{gap:13px}.auth-form label{font-size:13px;color:#25445b}
+  .auth-form input{min-height:46px;background:#f7f9fb;border:1px solid #d4e0ea;border-radius:11px;font-size:15px;transition:border-color .15s,background .15s}
+  .auth-form input:focus{border-color:#2d81ba;background:#fff;outline:2px solid #b8daef;outline-offset:0}
+  .auth-form small{color:#6b7f90;font-size:12px;line-height:1.4}
+  .auth-form .button{min-height:46px;font-weight:700;font-size:14px;border-radius:11px}
+  .auth-card .button.secondary{color:#195b85;background:#edf5fb;border:1px solid #d6e7f3}
+  .auth-card .button.secondary:hover{background:#e1eff8;border-color:#b7d4e6}
+  .password-wrap{position:relative;display:flex;align-items:center}.password-wrap input{padding-right:48px}
+  .password-toggle{position:absolute;right:7px;width:34px;height:34px;display:grid;place-items:center;color:#567187;cursor:pointer;background:transparent;border:0;border-radius:8px}
+  .password-toggle:hover,.password-toggle:focus-visible{background:#e7f0f7;color:#175882}
+  .password-toggle svg{height:19px;width:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .forgot-position{display:flex;justify-content:flex-end;margin-top:-3px}
+  .forgot-position .text-btn{padding:0;font-size:12px;font-weight:650;color:#1c6297}
+  .auth-alternate{display:grid;gap:10px;padding-top:16px;margin-top:16px;border-top:1px solid #e6edf2;text-align:center}
+  .auth-alternate p{color:#6e8292;font-size:12px;margin:0}
+  .auth-alternate .button{min-height:40px;border-radius:10px;width:100%;font-size:13px}
+  .auth-foot{margin:17px 0 0;font-size:10px;letter-spacing:.07em;color:#8296a3}
+  .admin-status{background:#e9f4fb!important;border-color:#cfe4f2!important;color:#28576f!important;border-radius:12px}
+  .admin-toggle{background:#f8fafc!important;border-color:#dce6ee!important;border-radius:12px!important;padding:14px 15px!important}
+  .admin-toggle strong{font-size:13px}.admin-toggle span{font-size:12px;line-height:1.4;color:#60798c}
+  .admin-toggle input[type=checkbox]{accent-color:#196695}
+  #requireAccountsToggle{appearance:none;width:42px;height:24px;border-radius:999px;background:#b7c6d2;border:1px solid #9fb2c0;position:relative;cursor:pointer;margin-top:0;transition:background .15s}
+  #requireAccountsToggle:checked{background:#196695;border-color:#196695}
+  #requireAccountsToggle:before{content:'';position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #1235;transition:transform .15s}
+  #requireAccountsToggle:checked:before{transform:translateX(18px)}
+  #requireAccountsToggle:disabled{opacity:.5;cursor:default}#requireAccountsToggle:focus-visible{outline:2px solid #2973a5;outline-offset:3px}
+  .role-row{padding:12px 14px;background:#f8fafc}
+  .role-row button{border:1px solid #d0e3f0;color:#195c86;background:#eaf4fb;min-height:36px;border-radius:9px;font-weight:700}
+  .role-row button[aria-pressed=true]{color:#a63642;background:#fdf0f0;border-color:#f0d7da}
+  .role-person{min-width:0;flex:1}
+  .roster-tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:10px}.roster-tools button{font-size:12px;min-height:34px;padding:7px 10px}.roster-tools small{font-size:11px;color:#60798c}.role-row .break-count{font-size:12px;line-height:1.45;color:#3e596d;margin-top:5px}.break-count b{color:#17598b;font-size:inherit;font-weight:650;font-variant-numeric:tabular-nums}
+  .role-name-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .role-name-line strong{min-width:0}
+  .role-row .role-badge{margin:0;display:inline-block;flex:none}
+  .role-row:has(.role-actions){display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:start}.role-row:has(.role-actions) .role-person{width:100%}.role-actions{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:6px;width:100%}.role-row .role-actions button{width:auto;min-height:28px;padding:5px 9px;font-size:11px;line-height:16px;border-radius:7px;flex:none;white-space:normal;overflow-wrap:anywhere}.role-row .access-danger{background:#fdf1f0;color:#a63642;border-color:#f0d7da}.role-row .access-unblock{color:#236a4d;background:#e9f5ed;border-color:#c3e3d0}.role-badge.access-blocked{background:#fce6e7;color:#a63642}@media(max-width:500px){.role-actions{width:100%}}
+  .role-row .role-badge.employee{background:#e9edf1;color:#526879}
+  @media(max-width:500px){.role-person{width:100%}.role-name-line{gap:6px}}
+  .profile-input{background:#f0f6fa!important;border-color:#dce9f1!important;letter-spacing:.01em;font-weight:650}
+  @media(max-width:600px){.top-actions{width:auto;max-width:100%;justify-content:flex-end;margin-left:auto;flex-wrap:wrap}.top-actions .button,.top-actions .pill{min-height:38px;font-size:12px;padding:8px 10px}.account-pill{min-height:38px}#accountName{max-width:145px}.guest-panel{margin-top:7vh;padding:25px 20px}.guest-actions .button{width:100%;font-size:13px}.auth-card{max-height:calc(100dvh - 20px);padding:20px 20px}.auth-form{gap:10px}.auth-brand{margin-bottom:13px}.auth-card .auth-sub{margin-bottom:14px}.auth-form small{font-size:11px}}
 </style>
 </head>
 <body>
   
-  <div class="wrap">
+  
+  
+  <div class="wrap" id="guestWrap" hidden>
+    <div class="top">
+      <div class="brand"><div class="logo" aria-hidden="true">SD</div><div><b>SD Break</b><span>График перерывов и обедов</span></div></div>
+      <div class="top-actions">
+        <a class="button ghost supervisor-trigger" href="https://time.rolf.ru/rolftech/messages/@yury" target="_blank" rel="noopener noreferrer">Поддержка</a>
+      </div>
+    </div>
+    <svg id="seasonScene" class="season-scene" viewBox="0 0 600 400" aria-hidden="true" focusable="false"></svg>
+    <div class="weather-credit guest-credit" hidden>Погода: <a href="https://www.met.no/en" target="_blank" rel="noopener noreferrer">MET Norway</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, адаптировано</div>
+    <section class="guest-panel">
+      <div class="guest-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-14 5h4m2 0h4m-10 3h4"/></svg></div>
+      <h1>График перерывов и обедов</h1>
+      <p>Войдите в личный аккаунт, чтобы открыть общее расписание и бронировать удобное время.</p>
+      <div class="guest-actions"><button class="button primary" type="button" id="guestLogin" data-auth-open>Войти в аккаунт</button><button type="button" class="button ghost" id="guestRegister">Регистрация</button></div>
+    </section>
+  </div>
+  <div class="auth-shell" id="authGate" role="dialog" aria-modal="true" aria-label="Вход и регистрация" hidden>
+    <section class="auth-card" aria-label="Доступ к SD Break"><button class="auth-close" id="authClose" type="button" aria-label="Закрыть окно">×</button>
+      <div class="brand auth-brand"><div class="logo" aria-hidden="true">SD</div><div><b>SD Break</b><span>График перерывов и обедов</span></div></div>
+      <section id="authLoading"><h1>Проверяем вход…</h1><p class="auth-sub">Подождите немного.</p></section>
+      <section id="authLogin" hidden>
+        <h1>Вход в SD Break</h1><p class="auth-sub" id="loginDescription">Войдите в свой аккаунт, чтобы открыть график и управлять своими бронями.</p>
+        <form class="auth-form" id="loginForm">
+          <div class="field"><label for="loginEmail">Электронная почта</label><input id="loginEmail" type="email" placeholder="Введите почту" autocomplete="email" required></div>
+          <div class="field"><label for="loginPassword">Пароль</label><input id="loginPassword" type="password" placeholder="Введите пароль" autocomplete="current-password" required><div class="forgot-position"><button class="text-btn" type="button" data-auth-page="reset">Забыли пароль?</button></div></div>
+          <button type="submit" class="button primary">Войти</button>
+        </form>
+        <div class="auth-alternate"><p>Ещё нет аккаунта?</p><button class="button secondary" type="button" data-auth-page="register">Создать аккаунт</button></div>
+      </section>
+      <section id="authRegister" hidden>
+        <h1>Создать аккаунт в SD Break</h1><p class="auth-sub">Укажите настоящие имя и фамилию. В графике они будут отображаться в этом же порядке.</p><p class="auth-note" id="registerAccessNote" hidden>Аккаунт не даёт прав администратора автоматически. Их назначает владелец сайта.</p>
+        <form class="auth-form" id="registerForm">
+          <div class="auth-field-row"><div class="field"><label for="regFirst">Имя</label><input id="regFirst" placeholder="Введите имя" autocomplete="given-name" maxlength="40" required></div><div class="field"><label for="regLast">Фамилия</label><input id="regLast" placeholder="Введите фамилию" autocomplete="family-name" maxlength="40" required></div></div>
+          <div class="field"><label for="regEmail">Электронная почта</label><input id="regEmail" type="email" placeholder="Введите почту" autocomplete="email" required><small>Можно использовать любую электронную почту.</small></div>
+          <div class="field"><label for="regPassword">Пароль</label><input id="regPassword" type="password" placeholder="Придумайте пароль" autocomplete="new-password" minlength="8" required><small>Не менее 8 символов.</small></div>
+          <div class="field"><label for="regConfirm">Повторите пароль</label><input id="regConfirm" type="password" placeholder="Повторите пароль" autocomplete="new-password" minlength="8" required></div>
+          <button type="submit" class="button primary">Зарегистрироваться</button>
+        </form>
+        <div class="auth-alternate"><p>Уже есть аккаунт?</p><button class="button secondary" type="button" data-auth-page="login">Войти</button></div>
+      </section>
+      <section id="authVerify" hidden>
+        <h1>Подтвердите почту в SD Break</h1><p class="auth-sub">Мы отправили письмо для подтверждения регистрации в SD Break. Перейдите по ссылке в письме и вернитесь сюда.</p>
+        <div class="auth-note" id="verifyAddress"></div>
+        <div class="auth-form"><button class="button primary" id="checkVerification" type="button">Я подтвердил почту</button><button class="button secondary" id="resendVerification" type="button">Отправить письмо ещё раз</button></div>
+        <div class="auth-links"><button class="text-btn" type="button" data-auth-exit>Выйти</button></div>
+      </section>
+      <section id="authReset" hidden>
+        <h1>Восстановление пароля SD Break</h1><p class="auth-sub">Укажите электронную почту, которую использовали при регистрации. Мы отправим ссылку для смены пароля.</p>
+        <form class="auth-form" id="resetForm"><div class="field"><label for="resetEmail">Электронная почта</label><input id="resetEmail" type="email" placeholder="Введите почту" autocomplete="email" required></div><button class="button primary" type="submit">Отправить ссылку</button></form>
+        <div class="auth-links"><button class="text-btn" type="button" data-auth-page="login">Вернуться ко входу</button></div>
+      </section>
+      <section id="authNewPassword" hidden>
+        <h1>Новый пароль</h1><p class="auth-sub">Придумайте новый пароль для своего аккаунта SD Break.</p>
+        <form class="auth-form" id="newPasswordForm"><div class="field"><label for="newPassword">Новый пароль</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password" placeholder="Придумайте новый пароль" required><small>Не менее 8 символов.</small></div><div class="field"><label for="newPasswordConfirm">Повторите пароль</label><input id="newPasswordConfirm" placeholder="Повторите пароль" type="password" minlength="8" autocomplete="new-password" required></div><button class="button primary" type="submit">Сохранить новый пароль</button></form><div class="auth-links"><button class="text-btn" type="button" data-auth-page="login">Вернуться ко входу</button></div>
+      </section>
+      <section id="authBlocked" hidden><h1>Доступ закрыт</h1><p class="auth-sub" id="blockedMessage">Ваш аккаунт заблокирован. Обратитесь к владельцу сайта.</p><div class="auth-form"><button class="button secondary" type="button" data-auth-exit>Выйти</button></div></section>
+      <section id="authComplete" hidden>
+        <h1>Завершите регистрацию</h1><p class="auth-sub">Укажите настоящие имя и фамилию, чтобы начать бронирование.</p>
+        <form class="auth-form" id="completeForm"><div class="auth-field-row"><div class="field"><label for="completeFirst">Имя</label><input id="completeFirst" placeholder="Введите имя" maxlength="40" autocomplete="given-name" required></div><div class="field"><label for="completeLast">Фамилия</label><input id="completeLast" placeholder="Введите фамилию" maxlength="40" autocomplete="family-name" required></div></div><button class="button primary" type="submit">Сохранить</button></form>
+        <div class="auth-links"><button class="text-btn" type="button" data-auth-exit>Выйти</button></div>
+      </section>
+      <div id="authFeedback" class="auth-feedback" role="status" hidden></div>
+    </section>
+  </div>
+  <div class="wrap" id="scheduleWrap" hidden>
     <div class="top">
       <div class="brand">
         <div class="logo" aria-hidden="true">SD</div>
@@ -864,8 +1057,11 @@
         </div>
       </div>
       <div class="top-actions"><div class="pill" id="dbState" role="status"><span class="dot pending"></span>Подключение…</div>
-        <button class="button ghost supervisor-trigger" id="supervisorBtn" type="button">Настройки</button>
+        <div class="account-pill" id="accountPill"><div class="account-avatar" aria-hidden="true" id="accountAvatar"></div><span id="accountName"></span><small class="role-badge" id="accountRole" hidden></small></div>
+        <button class="button ghost supervisor-trigger" id="supervisorBtn" type="button" hidden>Настройки</button>
         <a class="button ghost supervisor-trigger" href="https://time.rolf.ru/rolftech/messages/@yury" target="_blank" rel="noopener noreferrer">Поддержка</a>
+        <button class="button ghost supervisor-trigger" id="staffLogin" type="button" hidden>Настройки</button>
+        <button class="button ghost supervisor-trigger" id="logoutHeader" type="button" data-auth-exit>Выйти</button>
       </div>
     </div>
 
@@ -877,7 +1073,7 @@
           <div class="field">
             
             <label for="name">Кто бронирует</label>
-            <input id="name" type="text" placeholder="Например, Олеся" autocomplete="name" maxlength="80" />
+            <input id="name" class="profile-input" type="text" readonly autocomplete="off" maxlength="81" /><small id="bookingNameHint">Имя и фамилия из вашего аккаунта</small>
           </div>
 
           <div class="field">
@@ -905,14 +1101,15 @@
             <div class="date-info">Выбрано: <b id="selectedDateLabel">не выбрано</b></div>
           </div>
 
-          <div class="booking-action"><div class="result" id="result" aria-live="polite">Выберите свободную ячейку в графике.</div><button class="button primary" id="bookBtn" type="button" disabled>Забронировать</button></div>
-<div class="actions" style="margin-top:12px">
+          <div class="booking-controls"><div class="booking-action"><div class="result" id="result" aria-live="polite">Выберите свободную ячейку в графике.</div><button class="button primary" id="bookBtn" type="button" disabled>Забронировать</button></div>
+<div class="actions">
   <button class="button secondary" id="viewLunchesBtn" type="button">Список обедов за день</button>
-</div>
+</div></div>
 
         </div>
       </section>
       <section class="panel right">
+            <div class="schedule-art" aria-hidden="true"><svg id="scheduleSeasonScene" viewBox="0 0 600 400" focusable="false"></svg></div>
         <div class="right-head">
               <div><div class="eyebrow">02 / Расписание</div>
                 <h2 id="boardDate">Бронирования</h2>
@@ -932,7 +1129,8 @@
       </section>
 
     </div>
-    <footer class="version-note">Версия 2026.12.30-2</footer>
+    <div class="weather-credit" hidden>Погода: <a href="https://www.met.no/en" target="_blank" rel="noopener noreferrer">MET Norway</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, адаптировано</div>
+    <footer class="version-note">Версия 2026.12.31-1</footer>
   </div>
 
   <div class="modal" id="editModal" aria-hidden="true">
@@ -940,7 +1138,7 @@
       <div class="modal-head">
         <div>
           <h2>Редактировать бронь</h2>
-          <p>Меняйте имя и переносите слот на другое время или дату</p>
+          <p>Переносите свою запись на другое время или дату</p>
         </div>
         <button class="button secondary" id="closeEditModalBtn" type="button">Закрыть</button>
       </div>
@@ -948,8 +1146,8 @@
       <form class="edit-form" id="editForm">
         <input type="hidden" id="editBookingId" />
         <div class="field">
-          <label for="editName">Имя</label>
-          <input id="editName" type="text" maxlength="80" placeholder="Имя сотрудника" />
+          <label for="editName">Имя и фамилия</label>
+          <input id="editName" class="profile-input" type="text" maxlength="81" readonly />
         </div>
         <div class="field">
           <label for="editDate">Дата</label>
@@ -979,6 +1177,14 @@
     </div>
   </div>
 
+  <dialog class="modal-card delete-confirm-dialog" id="modeConfirmDialog" aria-labelledby="modeConfirmTitle">
+    <h2 id="modeConfirmTitle"></h2><p id="modeConfirmMessage"></p>
+    <form method="dialog" class="actions"><button class="button ghost" value="cancel" autofocus>Отмена</button><button class="button primary" value="confirm" id="modeConfirmYes">Подтвердить</button></form>
+  </dialog>
+  <dialog class="modal-card delete-confirm-dialog" id="accessConfirmDialog" aria-labelledby="accessConfirmTitle" aria-describedby="accessConfirmMessage">
+    <h2 id="accessConfirmTitle"></h2><p id="accessConfirmMessage"></p><p class="delete-confirm-details" id="accessConfirmName"></p>
+    <form method="dialog" class="actions"><button class="button ghost" value="cancel" autofocus>Отмена</button><button class="button danger" id="accessConfirmYes" value="confirm">Подтвердить</button></form>
+  </dialog>
   <dialog class="modal-card delete-confirm-dialog" id="deleteConfirmDialog" aria-labelledby="deleteConfirmTitle" aria-describedby="deleteConfirmMessage deleteConfirmDetails">
     <h2 id="deleteConfirmTitle">Удалить запись?</h2>
     <p id="deleteConfirmMessage">Запись будет удалена из общего графика.</p>
@@ -1009,24 +1215,21 @@
       <div class="modal-head">
         <div>
           <h2>Настройки</h2>
-          <p>Для изменения настроек введите пароль.</p>
+          <p>Права доступа действуют в рамках вашего личного аккаунта.</p>
         </div>
         <button class="button secondary" id="closeSupervisorModalBtn" type="button">Закрыть</button>
       </div>
 
-      <div id="supervisorLoginView">
-        <form class="stack" id="supervisorPasswordForm" style="gap:12px">
-          <div class="field">
-            <label for="supervisorPasswordInput">Пароль</label>
-            <input id="supervisorPasswordInput" type="password" placeholder="Введите пароль" autocomplete="current-password" />
-          </div>
-          <div class="admin-login-note" id="supervisorError"></div>
-          <button class="button primary" type="submit">Войти</button>
-        </form>
-      </div>
+      <div id="supervisorLoginView" class="hidden"><p>У вас нет прав на изменение настроек.</p></div>
 
       <div id="supervisorPanelView" class="hidden">
         <div class="admin-panel">
+          <div id="accessModePanel" hidden>
+            <label class="admin-toggle">
+              <div><strong>Требовать регистрацию и вход</strong><span id="accessModeDescription">Регистрация и подтверждённый аккаунт обязательны.</span></div>
+              <input id="requireAccountsToggle" type="checkbox" role="switch" checked>
+            </label>
+          </div>
           <div class="admin-status" id="supervisorStatusText"></div>
           <p class="modal-connection-note" id="supervisorConnectionNote" role="status" hidden>Нет актуального соединения. Изменение настроек пока недоступно.</p>
 
@@ -1040,23 +1243,29 @@
 
           <label class="admin-toggle">
             <div>
-              <strong>Запретить обед и перерыв в одном слоте</strong>
-              <span>Если включить, в один слот можно оставить только один тип: либо обед, либо перерыв.</span>
+              <strong>Разрешить обед и перерыв в одном слоте</strong>
+              <span>Если выключить, в одном слоте будет доступен только один тип: обед или перерыв.</span>
             </div>
             <input type="checkbox" id="allowLunchAndBreakToggle" />
           </label>
 
           <label class="admin-toggle">
             <div>
-              <strong>Запретить смену имени, времени и удаление</strong>
-              <span>Блокирует редактирование и удаление уже созданных обедов и перерывов.</span>
+              <strong>Разрешить сотрудникам менять и удалять свои записи</strong>
+              <span>Если выключить, изменять и удалять записи смогут только пользователи с правами администратора.</span>
             </div>
             <input type="checkbox" id="lockEditsToggle" />
           </label>
 
           <div class="admin-login-note">Настройки применяются сразу и синхронизируются для всех пользователей.</div>
           <div class="admin-login-note" id="supervisorSaveError" role="status" aria-live="polite"></div>
-          <button type="button" class="button secondary" id="supervisorLogoutBtn">Выйти</button>
+          <div id="rolePanel" class="role-panel" hidden>
+            <h3>Сотрудники</h3>
+            <p id="roleDescription"></p>
+            <div class="roster-tools"><button class="button secondary" type="button" id="refreshBreakCounts">Обновить статистику</button><small id="statsStatus" role="status"></small></div>
+            <input id="roleSearch" class="role-search" placeholder="Поиск по имени, фамилии или почте" autocomplete="off">
+            <div id="roleList" class="role-list" aria-live="polite"></div><div class="admin-login-note" id="roleNotice" role="status"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -1077,7 +1286,9 @@
     firebase.initializeApp(firebaseConfig);
     const db = firebase.firestore();
 
+
     const collectionName = "break_bookings";
+    const accessModeRef = db.collection("app_settings").doc("access_mode");
     const seniorSettingsDocRef = db.collection("app_settings").doc("supervisor_shift_settings");
     const startHour = 8;
     const endHour = 22;
@@ -1141,6 +1352,7 @@
     let selectedTime = null;
     let selectedLunchSlot = null;
     let dataReady = false, authReady = false, busy = false;
+    let employeeProfile=null, accountEpoch=0, accountBusy=false, modeReady=false, freeMode=false, guestActive=false, modeSaving=false, authResolved=false;
     let dayServerReady = false, settingsServerReady = false, dayError = null, settingsError = null, authError = null;
     let authStarting = false, retryTimer = null, reconnectWatchdog = null, retryDelay = 3000, retryAttempts = 0;
     let editingUnavailable = false, editDateLoading = false;
@@ -1163,11 +1375,8 @@
     let dragBookingId = null;
     let dragSession = null;
 
-    const SENIOR_ACCOUNT = "supervisor@sd-break-new.example";
-    const SENIOR_UID = "Xmo8JnddhyZSlsUMlkt9pvxag1q1";
-    let supervisorApp = null;
-    let supervisorAuth = null;
-    let supervisorDb = null;
+    let roleLevel="employee",roleUnsub=null,rolesListUnsub=null,profilesUnsub=null;
+    let roster=[],rosterRoles=new Map(),roleSaving=new Set(),rosterContacts=new Map(),contactsUnsub=null,rosterAccess=new Map(),accessListUnsub=null,rosterEpoch=0,rolesReady=false,profilesReady=false,accessReady=false,statsEpoch=0,statsTimer=null,breakCounts=new Map();
     let supervisorLoginEpoch = 0;
     let supervisorSaving = false;
     const SENIOR_DEFAULTS = {
@@ -1231,7 +1440,7 @@
 
       const history = historyEntriesForBooking(booking)
         .slice()
-        .sort((a, b) => String(b.at || "").localeCompare(String(a.at || "")));
+        .filter(entry=>entry && typeof entry==="object").sort((a, b) => String(b.at || "").localeCompare(String(a.at || "")));
 
       if (!history.length){
         editHistoryList.innerHTML = '<div class="history-empty">История пока пуста. После сохранения изменений здесь появятся записи о создании, переносе и редактировании.</div>';
@@ -1294,8 +1503,8 @@
 
     async function saveSeniorSettings(settings){
       requireConnection();
-      if (!seniorUnlocked || !supervisorAuth || supervisorAuth.currentUser?.uid !== SENIOR_UID) throw new Error("Сначала войдите в настройки.");
-      await supervisorDb.collection("app_settings").doc("supervisor_shift_settings").set(settings);
+      if(!isAdmin())throw new Error("Нет прав администратора.");
+      await seniorSettingsDocRef.set(settings);
     }
 
     function subscribeSeniorSettings(){
@@ -1326,13 +1535,14 @@
     }
 
     function isSupervisorEditLocked(){
-      return !!seniorSettings.lockEdits;
+      return !!seniorSettings.lockEdits && !isAdmin();
     }
 
     function applySupervisorRestrictions(){
       const locked = isSupervisorEditLocked();
 
-      if (editNameEl) editNameEl.disabled = locked;
+      if (editNameEl) editNameEl.readOnly = !guestActive || locked;
+      renderAccessMode();
       if (editDateEl) editDateEl.disabled = locked;
       if (editTimeEl) editTimeEl.disabled = locked || editDateLoading;
       if (deleteEditBtn) deleteEditBtn.disabled = locked || busy || editingUnavailable || !canMutate();
@@ -1345,69 +1555,192 @@
         supervisorStatusText.textContent =
           `Два обеда в одном слоте: ${seniorSettings.allowTwoLunches ? "разрешены" : "запрещены"}. ` +
           `Обед и перерыв в одном слоте: ${seniorSettings.allowLunchAndBreakInSlot ? "разрешены" : "запрещены"}. ` +
-          `Редактирование и удаление: ${locked ? "заблокированы" : "разрешены"}.`;
+          `Редактирование и удаление: ${seniorSettings.lockEdits ? "заблокированы для сотрудников" : "разрешены"}.`;
         
 
       }
 
       if (allowTwoLunchesToggle) allowTwoLunchesToggle.checked = !!seniorSettings.allowTwoLunches;
-      if (allowLunchAndBreakToggle) allowLunchAndBreakToggle.checked = !!seniorSettings.blockMixedTypes;
-      if (lockEditsToggle) lockEditsToggle.checked = !!seniorSettings.lockEdits;
-      [allowTwoLunchesToggle,allowLunchAndBreakToggle,lockEditsToggle].forEach(el=>{if(el) el.disabled = !seniorUnlocked || supervisorSaving || !canMutate();});
+      if (allowLunchAndBreakToggle) allowLunchAndBreakToggle.checked = !!seniorSettings.allowLunchAndBreakInSlot;
+      if (lockEditsToggle) lockEditsToggle.checked = !seniorSettings.lockEdits;
+      [allowTwoLunchesToggle,allowLunchAndBreakToggle,lockEditsToggle].forEach(el=>{if(el) el.disabled = !isAdmin() || supervisorSaving || !canMutate();});
     }
 
-    function openSupervisorModal(){
-      if (!supervisorModal) return;
-      supervisorModal.classList.add("open");
-      supervisorModal.setAttribute("aria-hidden", "false");
-
-      if (seniorUnlocked){
-        if (supervisorLoginView) supervisorLoginView.classList.add("hidden");
-        if (supervisorPanelView) supervisorPanelView.classList.remove("hidden");
-        applySupervisorRestrictions();
-      } else {
-        if (supervisorLoginView) supervisorLoginView.classList.remove("hidden");
-        if (supervisorPanelView) supervisorPanelView.classList.add("hidden");
-        if (supervisorError) supervisorError.textContent = "";
-        if (supervisorPasswordInput) supervisorPasswordInput.value = "";
-        setTimeout(() => supervisorPasswordInput && supervisorPasswordInput.focus(), 0);
+    function isAdmin(){return roleLevel==="owner" || roleLevel==="admin";}
+    function isOwner(){return roleLevel==="owner";}
+    function stopRoster(){
+      if(rolesListUnsub){rolesListUnsub();rolesListUnsub=null;}
+      if(profilesUnsub){profilesUnsub();profilesUnsub=null;}
+      if(contactsUnsub){contactsUnsub();contactsUnsub=null;}
+      if(accessListUnsub){accessListUnsub();accessListUnsub=null;}
+      if(document.getElementById("accessConfirmDialog").open)document.getElementById("accessConfirmDialog").close("cancel");
+      ++rosterEpoch;++statsEpoch;rolesReady=false;profilesReady=false;accessReady=false;clearTimeout(statsTimer);statsTimer=null;
+      roster=[];rosterRoles.clear();rosterContacts.clear();rosterAccess.clear();breakCounts.clear();roleSaving.clear();
+      document.getElementById("roleSearch").value="";document.getElementById("statsStatus").textContent="";document.getElementById("refreshBreakCounts").disabled=false;
+      document.getElementById("roleList").replaceChildren();
+      document.getElementById("rolePanel").hidden=true;
+    }
+    function renderRoster(){
+      const el=document.getElementById("roleList"),q=normalizedEmployeeName(document.getElementById("roleSearch").value);
+      el.replaceChildren();
+      if(!isAdmin())return;
+      if(!rolesReady||!profilesReady||!accessReady){el.textContent="Загружаем сотрудников…";return;}
+      const items=roster.filter(x=>rosterAccess.get(x.uid)!=="removed").filter(x=>!q || normalizedEmployeeName(x.fullName+" "+(isOwner()?rosterContacts.get(x.uid)||"":"")).includes(q)).sort((a,b)=>a.firstName.localeCompare(b.firstName,"ru")||a.lastName.localeCompare(b.lastName,"ru")||a.uid.localeCompare(b.uid));
+      if(!items.length){el.textContent="Сотрудники не найдены.";return;}
+      for(const row of items){
+        const div=document.createElement("div");div.className="role-row";
+        const label=document.createElement("div"),nameLine=document.createElement("div"),name=document.createElement("strong"),email=document.createElement("small");
+        label.className="role-person";nameLine.className="role-name-line";
+        const role=rosterRoles.get(row.uid)||"employee";
+        const badge=document.createElement("span");badge.className="role-badge"+(role==="employee"?" employee":"");
+        badge.textContent=role==="owner"?"Владелец":role==="admin"?"Администратор":"Сотрудник";
+        name.textContent=row.fullName;nameLine.append(name,badge);
+        const status=rosterAccess.get(row.uid);
+        if(status==="blocked"){const marker=document.createElement("span");marker.className="role-badge access-blocked";marker.textContent="Заблокирован";nameLine.append(marker);}
+        label.append(nameLine);
+        if(isOwner()){email.textContent=rosterContacts.get(row.uid)||"Почта не загружена";email.className="employee-email";}
+        const stats=document.createElement("div"),number=document.createElement("b");stats.className="break-count";number.className="break-count-value";
+        stats.append("Всего взято перерывов по 15 минут, кроме обедов, за всё время: ",number);
+        const value=breakCounts.get(row.uid);number.textContent=typeof value==="number"?String(value):value==="error"?"не удалось загрузить":"Загрузка…";label.append(stats);if(isOwner())label.append(email);div.append(label);
+        if(isOwner()&&role!=="owner"){
+          const actions=document.createElement("div");actions.className="role-actions";
+          const button=document.createElement("button");button.type="button";button.className="button secondary";
+          button.textContent=role==="admin"?"Снять права администратора":"Дать права администратора";
+          button.setAttribute("aria-label",button.textContent+" — "+row.fullName);button.setAttribute("aria-pressed",String(role==="admin"));
+          button.disabled=roleSaving.has(row.uid)||(status==="blocked"&&role!=="admin");
+          button.addEventListener("click",async()=>{
+            if(!isOwner()||roleSaving.has(row.uid))return;
+            roleSaving.add(row.uid);renderRoster();
+            const notice=document.getElementById("roleNotice");
+            try{
+              const ref=db.collection("employee_roles").doc(row.uid);
+              if(role==="admin")await ref.delete();else await ref.set({level:"admin"});
+              notice.textContent=role==="admin"?"Права администратора сняты.":"Права администратора выданы.";
+            }catch(e){notice.textContent="Не удалось изменить права. Повторите попытку.";}
+            finally{roleSaving.delete(row.uid);renderRoster();}
+          });
+          actions.append(button);
+          for(const [kind,title] of [[status==="blocked"?"unblock":"block",status==="blocked"?"Разблокировать":"Заблокировать"],["remove","Удалить сотрудника"]]){
+            const control=document.createElement("button");control.type="button";control.className="button secondary access-action "+(kind==="unblock"?"access-unblock":"access-danger");control.textContent=title;
+            control.setAttribute("aria-label",title+" — "+row.fullName);control.disabled=roleSaving.has(row.uid)||!rosterContacts.get(row.uid);
+            control.addEventListener("click",()=>void manageEmployeeAccess(row,kind));actions.append(control);
+          }
+          div.append(actions);
+        }
+        el.append(div);
       }
     }
-
+    function emailBlockKey(email){return String(email).toLowerCase().replace(/%/g,"%25").replace(/\//g,"%2F");}
+    async function manageEmployeeAccess(row,kind){
+      if(!isOwner()||roleSaving.has(row.uid)||rosterRoles.get(row.uid)==="owner"||!rosterContacts.get(row.uid))return;
+      const dialog=document.getElementById("accessConfirmDialog");if(dialog.open)return;
+      const verb=kind==="unblock"?"Разблокировать":kind==="remove"?"Удалить":"Заблокировать";
+      document.getElementById("accessConfirmTitle").textContent=verb+" сотрудника?";
+      document.getElementById("accessConfirmMessage").textContent=kind==="remove"?"Сотрудник исчезнет из списка, потеряет доступ к графику и права администратора. Старые записи сохранятся.":kind==="block"?"Сотрудник потеряет доступ к графику, права администратора будут сняты. Его записи сохранятся.":"Сотруднику снова будет доступен график с обычными правами.";
+      document.getElementById("accessConfirmName").textContent=row.fullName;
+      const confirm=document.getElementById("accessConfirmYes");confirm.textContent=verb;confirm.className="button "+(kind==="unblock"?"primary":"danger");
+      dialog.returnValue="cancel";dialog.showModal();const accepted=await new Promise(resolve=>dialog.addEventListener("close",()=>resolve(dialog.returnValue==="confirm"),{once:true}));
+      if(!accepted||!isOwner()||roleSaving.has(row.uid)||!supervisorModal.classList.contains("open"))return;
+      roleSaving.add(row.uid);renderRoster();const notice=document.getElementById("roleNotice");
+      try{
+        const ref=db.collection("employee_access").doc(row.uid);
+        const email=rosterContacts.get(row.uid);
+        if(!email)throw new Error("Не удалось проверить почту сотрудника.");
+        const emailRef=db.collection("employee_email_access").doc(emailBlockKey(email));
+        const batch=db.batch();
+        if(kind==="unblock"){batch.delete(ref);batch.delete(emailRef);}
+        else{const state=kind==="remove"?"removed":"blocked";batch.set(ref,{state});batch.set(emailRef,{state});if(rosterRoles.get(row.uid)==="admin")batch.delete(db.collection("employee_roles").doc(row.uid));}
+        await batch.commit();
+        notice.textContent=kind==="unblock"?"Сотрудник разблокирован.":kind==="remove"?"Сотрудник удалён из списка.":"Сотрудник заблокирован.";
+      }catch(e){notice.textContent="Не удалось изменить доступ. Повторите попытку.";}
+      finally{roleSaving.delete(row.uid);renderRoster();}
+    }
+    // Count matching live documents server-side: no scanning entire booking history in the browser.
+    const STATS_API_ROOT="https://firestore.googleapis.com";
+    async function readBreakCount(uid,token){
+      const field=(fieldPath,stringValue)=>({fieldFilter:{field:{fieldPath},op:"EQUAL",value:{stringValue}}});
+      const body={structuredAggregationQuery:{structuredQuery:{from:[{collectionId:"break_bookings"}],where:{compositeFilter:{op:"AND",filters:[field("ownerUid",uid),field("type","break")]}}},aggregations:[{alias:"total",count:{}}]}};
+      const resp=await fetch(STATS_API_ROOT+"/v1/projects/"+firebaseConfig.projectId+"/databases/(default)/documents:runAggregationQuery",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify(body)});
+      if(!resp.ok)throw new Error("Статистика недоступна");
+      const result=await resp.json();const raw=result.find(x=>x.result)?.result?.aggregateFields?.total?.integerValue;
+      const total=Number(raw);if(raw===undefined||!Number.isSafeInteger(total)||total<0)throw new Error("Некорректная статистика");
+      return total;
+    }
+    async function refreshBreakCounts(){
+      if(!isAdmin()||!supervisorModal.classList.contains("open")||!roster.length)return;
+      const epoch=++statsEpoch,uid=auth.currentUser?.uid,users=roster.filter(x=>rosterAccess.get(x.uid)!=="removed").map(x=>x.uid);
+      const current=()=>epoch===statsEpoch&&uid===auth.currentUser?.uid&&isAdmin()&&supervisorModal.classList.contains("open");
+      const status=document.getElementById("statsStatus"),button=document.getElementById("refreshBreakCounts");
+      button.disabled=true;status.textContent="Считаем…";renderRoster();
+      try{
+        const token=await auth.currentUser.getIdToken();
+        for(let i=0;i<users.length&&current();i+=6){
+          const chunk=users.slice(i,i+6);
+          const results=await Promise.all(chunk.map(async key=>{try{return [key,await readBreakCount(key,token)];}catch{return [key,"error"];}}));
+          if(!current())return;
+          for(const [key,count] of results)breakCounts.set(key,count);
+          renderRoster();
+        }
+        if(current())status.textContent=[...breakCounts.values()].includes("error")?"Часть статистики недоступна":"Обновлено "+new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});
+      }catch(e){if(current()){for(const key of users)breakCounts.set(key,"error");status.textContent="Не удалось загрузить статистику";renderRoster();}}
+      finally{if(current())button.disabled=false;}
+    }
+    function queueBreakCounts(){
+      if(!isAdmin()||!supervisorModal.classList.contains("open")||!roster.length)return;
+      clearTimeout(statsTimer);statsTimer=setTimeout(()=>{statsTimer=null;void refreshBreakCounts();},500);
+    }
+    document.getElementById("refreshBreakCounts").addEventListener("click",()=>{clearTimeout(statsTimer);statsTimer=null;void refreshBreakCounts();});
+    function openSupervisorModal(){
+      if(!isAdmin())return;
+      stopRoster();
+      supervisorModal.classList.add("open");supervisorModal.setAttribute("aria-hidden","false");
+      supervisorPanelView.classList.remove("hidden");supervisorLoginView.classList.add("hidden");applySupervisorRestrictions();
+      const epoch=rosterEpoch,allowed=()=>epoch===rosterEpoch&&isAdmin()&&supervisorModal.classList.contains("open");
+      document.getElementById("rolePanel").hidden=false;
+      document.getElementById("roleDescription").textContent=isOwner()?"Только владелец управляет правами и доступом сотрудников.":"Список сотрудников и статистика перерывов.";
+      document.getElementById("roleSearch").placeholder=isOwner()?"Поиск по имени, фамилии или почте":"Поиск по имени или фамилии";
+      document.getElementById("roleNotice").textContent="";
+      document.getElementById("roleList").textContent="Загружаем сотрудников…";
+      profilesUnsub=db.collection("employee_profiles").onSnapshot({includeMetadataChanges:true},s=>{if(!allowed()||s.metadata.fromCache)return;roster=s.docs.map(d=>({uid:d.id,firstName:d.data().firstName,lastName:d.data().lastName,fullName:d.data().fullName}));profilesReady=true;renderRoster();queueBreakCounts();},()=>{if(allowed())document.getElementById("roleNotice").textContent="Не удалось загрузить список сотрудников."});
+      rolesListUnsub=db.collection("employee_roles").onSnapshot({includeMetadataChanges:true},s=>{if(!allowed()||s.metadata.fromCache)return;rosterRoles=new Map(s.docs.map(d=>[d.id,d.data().level]));rolesReady=true;renderRoster();});
+      accessListUnsub=db.collection("employee_access").onSnapshot({includeMetadataChanges:true},s=>{if(!allowed()||s.metadata.fromCache)return;rosterAccess=new Map(s.docs.map(d=>[d.id,d.data().state]));accessReady=true;renderRoster();});
+      if(isOwner())contactsUnsub=db.collection("employee_contacts").onSnapshot({includeMetadataChanges:true},s=>{if(!allowed()||!isOwner()||s.metadata.fromCache)return;rosterContacts=new Map(s.docs.map(d=>[d.id,d.data().email]));renderRoster();});
+    }
     function closeSupervisorModal(){
-      if (!supervisorModal) return;
-      supervisorModal.classList.remove("open");
-      supervisorModal.setAttribute("aria-hidden", "true");
-      if (supervisorError) supervisorError.textContent = "";
-      if (supervisorPasswordInput) supervisorPasswordInput.value = "";
-      void logoutSupervisor();
+      supervisorModal.classList.remove("open");supervisorModal.setAttribute("aria-hidden","true");stopRoster();
     }
-
-    async function logoutSupervisor(){
-      ++supervisorLoginEpoch;
-      seniorUnlocked=false;
-      if (supervisorPanelView) supervisorPanelView.classList.add("hidden");
-      if (supervisorLoginView) supervisorLoginView.classList.remove("hidden");
-      if (supervisorPasswordInput) supervisorPasswordInput.value="";
-      const error=document.getElementById("supervisorSaveError");
-      if(error)error.textContent="";
-      applySupervisorRestrictions();
-      if(supervisorAuth) await supervisorAuth.signOut().catch(()=>{});
+    function applyRole(level){
+      const previousRole=roleLevel;
+      roleLevel=["owner","admin"].includes(level)?level:"employee";seniorUnlocked=isAdmin();
+      const badge=document.getElementById("accountRole");badge.hidden=!isAdmin();badge.textContent=isOwner()?"Владелец":"Администратор";
+      supervisorBtn.hidden=!isAdmin();
+      if(!isAdmin()&&supervisorModal.classList.contains("open"))closeSupervisorModal();
+      else if(isAdmin()&&previousRole!==roleLevel&&supervisorModal.classList.contains("open"))openSupervisorModal();
+      if(editingBooking&&!ownsBooking(editingBooking))closeEditModal();
+      renderBoard();applySupervisorRestrictions();
     }
-
-    function unlockSupervisorPanel(){
-      seniorUnlocked = true;
-      if (supervisorLoginView) supervisorLoginView.classList.add("hidden");
-      if (supervisorPanelView) supervisorPanelView.classList.remove("hidden");
-      applySupervisorRestrictions();
+    function subscribeRole(user){
+      if(roleUnsub)roleUnsub();
+      roleUnsub=db.collection("employee_roles").doc(user.uid).onSnapshot({includeMetadataChanges:true},snap=>{
+        if(firebase.auth().currentUser?.uid!==user.uid)return;
+        // Never enable rights from an unconfirmed cached snapshot.
+        applyRole(!snap.metadata.fromCache && snap.exists?snap.data().level:"employee");
+        if(!snap.metadata.fromCache && authReady && settingsLoginRequested){
+          settingsLoginRequested=false;
+          if(isAdmin())openSupervisorModal();
+          else setResult("Аккаунт готов. Если понадобится доступ к настройкам, обратись к владельцу.");
+        }
+      },()=>applyRole("employee"));
     }
+    async function logoutSupervisor(){closeSupervisorModal();}
+    document.getElementById("roleSearch").addEventListener("input",renderRoster);
 
     async function syncSupervisorSettingsFromUi(){
-      if(!seniorUnlocked || supervisorSaving || !canMutate()) return;
+      if(!isAdmin() || supervisorSaving || !canMutate()) return;
       const next = normalizeSeniorSettings({
         allowTwoLunches: !!allowTwoLunchesToggle?.checked,
-        blockMixedTypes: !!allowLunchAndBreakToggle?.checked,
-        lockEdits: !!lockEditsToggle?.checked
+        blockMixedTypes: !allowLunchAndBreakToggle?.checked,
+        lockEdits: !lockEditsToggle?.checked
       });
       const notice=document.getElementById("supervisorSaveError");
       supervisorSaving=true;
@@ -1432,7 +1765,7 @@
     }
 
     function canMutate(){
-      return navigator.onLine !== false && authReady && dayServerReady && settingsServerReady && !dayError && !settingsError && !authError;
+      return navigator.onLine !== false && modeReady && (!guestActive || freeMode) && authReady && dayServerReady && settingsServerReady && !dayError && !settingsError && !authError;
     }
 
     function updateConnectionStatus(){
@@ -1577,6 +1910,8 @@
       return bookingsCache.filter(b => b.date === date);
     }
 
+    function ownsBooking(b){return !!b && (guestActive ? freeMode && !b.ownerUid : !!employeeProfile && (isAdmin() || b.ownerUid===firebase.auth().currentUser?.uid));}
+
     function bookingById(id){
       return bookingsCache.find(b => b.id === id);
     }
@@ -1665,7 +2000,7 @@
     }
 
     function bindDragEvents(row, booking){
-      if (isSupervisorEditLocked()) return;
+      if (isSupervisorEditLocked() || !ownsBooking(booking)) return;
 
       const html5Start = (e) => {
         if(!canMutate()){e.preventDefault();return;}
@@ -1855,6 +2190,7 @@
     }
 
     function openEditModal(booking){
+      if(!ownsBooking(booking))return;
       editingBooking = booking; editingUnavailable=false; editDateLoading=false;
       document.getElementById("editError").textContent = "";
       editBookingId.value = booking.id;
@@ -1888,7 +2224,9 @@
 
     async function saveRecord({sourceId=null,name,date,time,type=selectedType,requestedLunchSlot=null}){
       requireConnection();
-      if (!name || name.length>80 || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !times.includes(time) || !bookingTypes[type]) throw new Error("Проверьте имя, дату и время.");
+      if (!name || name.length>81 || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !times.includes(time) || !bookingTypes[type]) throw new Error("Проверьте имя, дату и время.");
+      const user=firebase.auth().currentUser;
+      if(!user || (!guestActive && (!employeeProfile || (!sourceId && name!==employeeProfile.fullName))) || (guestActive && !freeMode)) throw new Error("Запись доступна только от своего имени.");
       const col = db.collection(collectionName);
       const oldRef = sourceId ? col.doc(sourceId) : null;
       const refs = [col.doc(slotId(date,time,"break")),col.doc(slotId(date,time,"lunch",1)),col.doc(slotId(date,time,"lunch",2)),col.doc(slotId(date,time,"lunch"))];
@@ -1896,10 +2234,13 @@
         const [settingsSnap,oldSnap,...dest] = await Promise.all([tx.get(seniorSettingsDocRef),oldRef ? tx.get(oldRef) : Promise.resolve(null),...refs.map(ref=>tx.get(ref))]);
         const settings = normalizeSeniorSettings(settingsSnap.data() || {});
         if(sourceId && !oldSnap?.exists) throw new Error("Запись уже удалена.");
-        if(sourceId && settings.lockEdits) throw new Error("Редактирование и перенос отключены в настройках.");
+        if(sourceId && settings.lockEdits && !isAdmin()) throw new Error("Редактирование и перенос отключены в настройках.");
         const base=oldSnap?.data() || {};
+        if(sourceId && !isAdmin() && (guestActive ? !!base.ownerUid : base.ownerUid!==user.uid)) throw new Error("Нельзя менять чужую запись.");
+        if(sourceId && !guestActive && name!==base.bookedBy) throw new Error("Имя сотрудника при переносе не меняется.");
+        const ownerUid=sourceId ? (base.ownerUid||null):guestActive?null:user.uid;
         const occupied=dest.filter(d=>d.exists && d.id!==sourceId).map(d=>normalizedBooking(d.data(),d.id));
-        if(occupied.some(b=>normalizedEmployeeName(b.bookedBy)===normalizedEmployeeName(name))){
+        if(occupied.some(b=>(ownerUid&&b.ownerUid===ownerUid) || normalizedEmployeeName(b.bookedBy)===normalizedEmployeeName(name))){
           throw new Error("Этот сотрудник уже записан на обед или перерыв в это время.");
         }
         const lunches=occupied.filter(b=>bookingTypeOf(b)==="lunch");
@@ -1919,7 +2260,9 @@
         const now=new Date().toISOString();
         const history=Array.isArray(base.history)?[...base.history]:[];
         history.push({action:sourceId?"updated":"created",at:now,by:name,...(sourceId?{from:{bookedBy:base.bookedBy||"",date:base.date||"",time:base.time||"",type:base.type||"break",lunchSlot:base.lunchSlot||null}}:{}),to:{bookedBy:name,date,time,type,lunchSlot}});
-        tx.set(col.doc(newId),{...base,date,time,type,lunchSlot,bookedBy:name,updatedAt:now,history},{merge:true});
+        const data={...base,date,time,type,lunchSlot,bookedBy:name,updatedAt:now,history};
+        if(ownerUid)data.ownerUid=ownerUid;else delete data.ownerUid;
+        tx.set(col.doc(newId),data,{merge:true});
         if(sourceId && sourceId!==newId) tx.delete(oldRef);
         return newId;
       });
@@ -2007,6 +2350,7 @@
       requireConnection();
       const booking = bookingById(bookingId);
       if (!booking) return;
+      if(!ownsBooking(booking))throw new Error("Нельзя удалить чужую запись.");
 
       if (isSupervisorEditLocked()){
         throw new Error("Удаление отключено в настройках.");
@@ -2015,8 +2359,9 @@
       await db.runTransaction(async tx=>{
         const ref=db.collection(collectionName).doc(booking.id);
         const [snap,settings]=await Promise.all([tx.get(ref),tx.get(seniorSettingsDocRef)]);
-        if(normalizeSeniorSettings(settings.data()||{}).lockEdits) throw new Error("Удаление отключено в настройках.");
+        if(normalizeSeniorSettings(settings.data()||{}).lockEdits && !isAdmin()) throw new Error("Удаление отключено в настройках.");
         if(!snap.exists) throw new Error("Запись уже удалена.");
+        if(!isAdmin() && (guestActive ? !!snap.data().ownerUid : snap.data().ownerUid!==firebase.auth().currentUser?.uid)) throw new Error("Нельзя удалить чужую запись.");
         tx.delete(ref);
       });
       if (editingBooking && editingBooking.id === booking.id){
@@ -2100,6 +2445,7 @@
     function typeRowHtml(type, booking, index = null, available = true, unavailableText = "") {
       const booked = !!booking;
       const locked = isSupervisorEditLocked();
+      const owned=ownsBooking(booking);
       const title = type === "lunch" ? `Обед ${index || ""}`.trim() : bookingTypes[type].label;
       const statusText = booked ? "Занято" : available ? "Свободно" : "Недоступно";
       const subtitle = booked
@@ -2108,14 +2454,14 @@
           ? "Свободно"
           : escapeHtml(unavailableText || "Недоступно");
       return `
-        <div class="type-row ${booked ? "booked" : available ? "free" : "blocked"} ${type}" ${booked ? `data-booking-id="${escapeHtml(booking.id)}" draggable="true"` : ""} data-type="${type}" ${index ? `data-lunch-slot="${index}"` : ""} ${!booked && available ? 'role="button" tabindex="0"' : ""}>
+        <div class="type-row ${booked ? "booked" : available ? "free" : "blocked"} ${type}" ${booked ? `data-booking-id="${escapeHtml(booking.id)}" draggable="${owned&&!locked}"` : ""} data-type="${type}" ${index ? `data-lunch-slot="${index}"` : ""} ${!booked && available ? 'role="button" tabindex="0"' : ""}>
           <div>
             <strong>${title}</strong>
             <small>${subtitle}</small>
           </div>
           <div style="display:flex;gap:6px;align-items:center;flex:none">
             <small class="row-status">${booked ? "Занято" : ""}</small>
-            ${booked ? (locked
+            ${booked && owned ? (locked
               ? '<small style="color:var(--muted)">Ред. выключено</small>'
               : '<button class="drag-handle" type="button" title="Перетащить">⠿</button><button class="icon-btn" type="button" title="Редактировать" aria-label="Редактировать">✎</button>') : ""}
           </div>
@@ -2436,6 +2782,7 @@
           if(document.getElementById("lunchesModal")?.classList.contains("open")) renderLunchExcel();
           if(allModal.classList.contains("open"))renderAllBookings();
           refreshOpenEditModal();
+          if(changes&&dayServerReady)queueBreakCounts();
         }
       },err=>{
         if(epoch!==subscriptionEpoch)return;
@@ -2449,38 +2796,6 @@
     if (supervisorModal) supervisorModal.addEventListener("click", e => { if (e.target === supervisorModal) closeSupervisorModal(); });
 
     document.getElementById("supervisorLogoutBtn")?.addEventListener("click",()=>logoutSupervisor());
-    if (supervisorPasswordForm){
-      supervisorPasswordForm.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const entered = supervisorPasswordInput?.value || "";
-        const submit = supervisorPasswordForm.querySelector('button[type="submit"]');
-        if(!entered || submit.disabled) return;
-        const epoch=++supervisorLoginEpoch;
-        submit.disabled=true;
-        if(supervisorError) supervisorError.textContent="Проверяем пароль…";
-        try{
-          if(!supervisorApp){
-            supervisorApp=firebase.initializeApp(firebaseConfig,"sdSupervisor");
-            supervisorAuth=supervisorApp.auth();
-            supervisorDb=supervisorApp.firestore();
-          }
-          await supervisorAuth.setPersistence(firebase.auth.Auth.Persistence.NONE);
-          const credential=await supervisorAuth.signInWithEmailAndPassword(SENIOR_ACCOUNT,entered);
-          if(epoch!==supervisorLoginEpoch || !supervisorModal.classList.contains("open") || credential.user.uid!==SENIOR_UID) {
-            await supervisorAuth.signOut();
-            if(epoch===supervisorLoginEpoch && supervisorError)supervisorError.textContent="Нет доступа к настройкам.";
-            return;
-          }
-          if(supervisorError) supervisorError.textContent="";
-          supervisorPasswordInput.value="";
-          unlockSupervisorPanel();
-        }catch(err){
-          if(epoch===supervisorLoginEpoch && supervisorError)supervisorError.textContent=err?.code==="auth/too-many-requests" ? "Слишком много попыток. Попробуйте позже." : err?.code==="auth/network-request-failed" ? "Нет соединения. Попробуйте ещё раз." : "Неверный пароль или вход недоступен.";
-          if(supervisorModal.classList.contains("open"))supervisorPasswordInput?.focus();
-        }finally{submit.disabled=false;}
-      });
-    }
-
     if (allowTwoLunchesToggle) allowTwoLunchesToggle.addEventListener("change", syncSupervisorSettingsFromUi);
     if (allowLunchAndBreakToggle) allowLunchAndBreakToggle.addEventListener("change", syncSupervisorSettingsFromUi);
     if (lockEditsToggle) lockEditsToggle.addEventListener("change", syncSupervisorSettingsFromUi);
@@ -2625,18 +2940,418 @@
       });
     }
 
-    async function connectAuth(){
-      if(authStarting || authReady || navigator.onLine===false)return;
-      authStarting=true;authError=null;updateConnectionStatus();
-      try{
-        await firebase.auth().signInAnonymously();
-        authReady=true;authError=null;
-        subscribeSeniorSettings();subscribe();
-      }catch(err){
-        console.error("Ошибка подключения к базе:",err);authError=err;authReady=false;
-        updateConnectionStatus();renderBoard();scheduleConnectionRetry(err);
-      }finally{authStarting=false;}
+    // Calendar-based artwork: no external requests or location permission. Moscow time.
+    function sceneDate(){const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Moscow",year:"numeric",month:"numeric",day:"numeric"}).formatToParts(new Date());return {year:Number(parts.find(p=>p.type==="year").value),month:Number(parts.find(p=>p.type==="month").value),day:Number(parts.find(p=>p.type==="day").value)};}
+    // Orthodox Easter is calculated in Julian calendar then converted to Gregorian.
+    function orthodoxEaster(year){const a=year%4,b=year%7,c=year%19,d=(19*c+15)%30,e=(2*a+4*b-d+34)%7;const month=Math.floor((d+e+114)/31),day=(d+e+114)%31+1;const offset=Math.floor(year/100)-Math.floor(year/400)-2;return Date.UTC(year,month-1,day+offset);}
+    function westernEaster(year){const a=year%19,b=Math.floor(year/100),c=year%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),n=h+l-7*m+114;return Date.UTC(year,Math.floor(n/31)-1,n%31+1);}
+    function holidayForDate(date){const m=date.month,d=date.day,y=date.year||sceneDate().year,t=Date.UTC(y,m-1,d),easter=orthodoxEaster(y),diff=(easter-t)/86400000;
+      if((m===12&&d===25)||(m===1&&d===7))return "christmas";
+      if((m===12&&d>=20)||(m===1&&d<=10))return "new-year";
+      if((m===10&&d>=28)||(m===11&&d===1))return "halloween";
+      if(m===3&&d===8)return "mar8";
+      if(t===easter||t===westernEaster(y))return "easter";
+      if(diff>=49&&diff<=55)return "maslenitsa";
+      return ({"2-14":"valentine","2-23":"feb23","3-8":"mar8","4-1":"april1","4-12":"cosmonautics","5-1":"may1","5-9":"may9","6-12":"jun12","7-8":"family","9-1":"knowledge","10-31":"halloween","11-4":"nov4"})[m+"-"+d]||"";
     }
+    function renderSeasonScene(date=sceneDate(),weather=null){
+      const m=date.month,d=date.day;
+      const themes=[
+        ["winter","#dceaf4","#afcddd","#88b2cb","#daa65b"],["winter","#e1edf5","#bdd7e4","#93b9cc","#d7a46a"],
+        ["spring","#e8f0e9","#c5dcca","#9ac3b2","#d5a4b6"],["spring","#e6f1e7","#c0dfc6","#91bf9c","#e6b2b8"],
+        ["spring","#e0f2e7","#b3d6b9","#83b598","#e7ba85"],["summer","#e5f3e4","#bbd7b4","#85b3a3","#e7c56f"],
+        ["summer","#e5f0dd","#bcd2a8","#91b599","#efce77"],["summer","#eeeedd","#d2dab9","#9fba9b","#e6c58b"],
+        ["autumn","#f1e9db","#dfc8a8","#c6aa8e","#d59969"],["autumn","#efe5dc","#dbc5ad","#c5a28a","#c98b68"],["autumn","#e7e6e2","#cfcac1","#b3b6b2","#ca9b7b"],
+        ["winter","#e2edf4","#b9d4e4","#85afc7","#dca969"]
+      ];
+      let [season,pale,mid,dark,accent]=themes[m-1]||themes[0];
+      const holiday=holidayForDate(date),newYear=holiday==="new-year";
+      const festive=!!holiday;
+      const svg=document.getElementById("seasonScene");svg.dataset.theme=newYear?"new-year":season;svg.dataset.month=String(m);svg.dataset.holiday=festive?"true":"false";svg.dataset.holidayName=holiday;svg.dataset.weather=weather?.kind||"seasonal";
+      svg.replaceChildren();
+      const ns="http://www.w3.org/2000/svg";
+      function add(type,attrs,parent=svg){const el=document.createElementNS(ns,type);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));parent.append(el);return el;}
+      function path(d,fill,opacity=1,parent=svg){return add("path",{d,fill,opacity},parent);}
+      function stroke(d,color,width=2,parent=svg,opacity=1){return add("path",{d,fill:"none",stroke:color,"stroke-width":width,"stroke-linecap":"round","stroke-linejoin":"round",opacity},parent);}
+      function circle(cx,cy,r,fill,opacity=1,parent=svg){return add("circle",{cx,cy,r,fill,opacity},parent);}
+      function star(x,y,r,color=accent){path(`M ${x} ${y-r} Q ${x+2} ${y-2} ${x+r} ${y} Q ${x+2} ${y+2} ${x} ${y+r} Q ${x-2} ${y+2} ${x-r} ${y} Q ${x-2} ${y-2} ${x} ${y-r}Z`,color,.76);}
+      function pine(x,y,h,color,decor=false){const g=add("g",{transform:`translate(${x} ${y}) scale(${h/110})`});path("M-3 0H3V-26H-3Z",color,1,g);path("M0-110 28-65 17-65 38-35 24-35 48-8H-48L-24-35H-38L-17-65H-28Z",color,.92,g);if(decor){stroke("M-24-42Q0-27 26-40M-16-68Q0-59 16-66",accent,1.8,g,.95);for(const [x,y] of [[-14,-43],[10,-64],[22,-27],[-22,-20],[0,-15]])circle(x,y,2.5,accent,.9,g);}}
+      function leaf(x,y,angle,color,scale=1){const g=add("g",{transform:`translate(${x} ${y}) rotate(${angle}) scale(${scale})`});path("M0 0Q-15-22 0-36Q15-22 0 0Z",color,.85,g);stroke("M0-29V0",dark,1.2,g,.65);}
+      function flower(x,y,scale,color){const g=add("g",{transform:`translate(${x} ${y}) scale(${scale})`});stroke("M0 0Q-2-25 0-46",dark,2,g);path("M0-14Q-16-14-20-29Q-3-31 0-14M0-22Q14-30 19-39Q19-20 0-22",mid,1,g);for(let i=0;i<5;i++){const a=i*Math.PI*2/5;circle(Math.cos(a)*10,-51+Math.sin(a)*10,7,color,.85,g);}circle(0,-51,4,accent,1,g);}
+      function hill(){path("M0 382Q90 350 184 354Q264 359 329 326Q418 281 600 305V400H0Z",pale,.92);path("M100 400Q202 365 269 366Q367 368 439 332Q524 299 600 320V400Z",mid,.45);path("M313 400Q428 367 600 361V400Z",mid,.64);}
+      function sun(x,y,r,color=accent){if(!weather||["clear","partly"].includes(weather.kind))circle(x,y,r,weather?.night?"#e5e9ee":color,.55);}
+      function bird(x,y){stroke("M"+x+" "+y+"q9-10 18 0q9-10 18 0",dark,1.5,svg,.55);}
+      function tree(x,y,k,color=mid){const g=add("g",{transform:"translate("+x+" "+y+") scale("+k+")"});stroke("M0 0V-95M0-42L-32-75M0-55L34-89",dark,5,g,.84);for(const [cx,cy,r] of [[-34,-85,31],[25,-102,36],[0,-130,39],[45,-69,25],[-34,-53,23]])circle(cx,cy,r,color,.73,g);}
+      function mountain(x,y,h,color){path("M"+(x-h*.66)+" "+y+"L"+x+" "+(y-h)+" "+(x+h*.72)+" "+y+"Z",color,.73);path("M"+(x-h*.20)+" "+(y-h*.7)+"L"+x+" "+(y-h)+" "+(x+h*.22)+" "+(y-h*.68)+" "+(x+h*.06)+" "+(y-h*.74)+" "+(x-h*.06)+" "+(y-h*.66)+"Z","#f8fbfc",.8);}
+      function kite(x,y){path("M"+x+" "+(y-36)+"L"+(x+28)+" "+y+" "+x+" "+(y+42)+" "+(x-28)+" "+y+"Z",accent,.85);path("M"+x+" "+(y-36)+"L"+(x+28)+" "+y+" "+x+" "+(y+42)+"Z",dark,.43);stroke("M"+x+" "+(y+42)+"q-30 33 4 54t-42 55",dark,2,svg,.7);}
+      function house(x,y,w,h,color){add("rect",{x,y:y-h,width:w,height:h,rx:2,fill:color,opacity:.78});path("M"+(x-7)+" "+(y-h)+"L"+(x+w/2)+" "+(y-h-25)+" "+(x+w+7)+" "+(y-h)+"Z",dark,.66);for(let j=0;j<2;j++)add("rect",{x:x+9+j*(w-23),y:y-h+13,width:10,height:16,rx:2,fill:"#f4f6ef",opacity:.85});}
+      function ribbon(x,y){for(const [dy,color] of [[0,"#f8fafb"],[11,"#8caacb"],[22,"#c88e90"]])stroke("M"+x+" "+(y+dy)+"q60-47 126 0t106-1",color,9,svg,.83);}
+      hill();
+      if(holiday==="new-year"){
+        sun(474,102,47,"#d8e6f0");pine(348,350,106,mid);pine(526,336,156,mid);pine(431,364,191,dark,true);pine(562,376,93,dark);
+        star(431,165,12);star(491,145,7);star(388,203,6);
+        if(!weather||weather.kind==="snow")for(const [x,y,r] of [[318,169,3],[555,153,4],[582,225,3],[370,93,3],[487,217,3],[529,67,2],[592,83,2],[396,267,3]])circle(x,y,r,dark,.55);
+      }else if(holiday==="christmas"){
+        sun(485,95,48,"#dce8ef");house(391,349,72,96,mid);house(480,350,83,116,dark);pine(558,376,88,mid);star(483,104,21,"#d5b174");for(const [x,y] of [[408,276],[429,276],[510,262],[536,262]])circle(x,y,6,"#efdca6",.9);
+      }else if(holiday==="valentine"){
+        sun(497,107,49,"#e8c8d6");for(const [x,y,k] of [[408,254,1.4],[507,208,1.8],[552,294,.8]]){const g=add("g",{transform:"translate("+x+" "+y+") scale("+k+")"});path("M0 12C-56-18-26-49 0-25C26-49 56-18 0 12Z","#dc9fb5",.8,g);stroke("M0 14q-13 34 10 58",dark,1.8,g,.55);}flower(361,366,1.1,"#d5a3b6");
+      }else if(holiday==="maslenitsa"){
+        sun(501,111,55,"#ecc47f");for(let i=0;i<6;i++)add("ellipse",{cx:465,cy:353-i*13,rx:104,ry:26,fill:i%2?"#e2b57a":"#edc992",stroke:"#d7aa6d","stroke-width":1.8,opacity:.88});add("rect",{x:443,y:274,width:43,height:29,rx:5,fill:"#f2d696",opacity:.95});pine(566,365,86,mid);
+      }else if(holiday==="easter"){
+        sun(520,108,47,"#f0d5a6");path("M345 306Q460 264 575 306L553 374H369Z","#daba91",.85);
+        stroke("M369 298Q460 170 551 298","#b39d81",8,svg,.75);
+        for(const [x,y,color] of [[404,302,"#d6a6bf"],[453,278,"#a7c9db"],[503,306,"#e5c17b"]]){add("ellipse",{cx:x,cy:y,rx:27,ry:36,fill:color,opacity:.92});stroke("M"+(x-20)+" "+y+"q20-15 40 0","#f7f1e4",3,svg,.84);}
+      }else if(holiday==="april1"){
+        sun(500,107,43);for(const [x,y,r,color] of [[409,198,35,accent],[489,145,38,mid],[552,225,29,"#d4aac5"]]){circle(x,y,r,color,.75);stroke("M"+x+" "+(y+r)+"q-18 39 9 85",dark,1.8);circle(x-r/3,y-r/6,3,dark);circle(x+r/3,y-r/6,3,dark);stroke("M"+(x-12)+" "+(y+8)+"q12 14 24 0",dark,2,svg,.72);}
+      }else if(holiday==="cosmonautics"){
+        circle(490,157,76,mid,.65);add("ellipse",{cx:490,cy:157,rx:112,ry:28,fill:"none",stroke:dark,"stroke-width":5,opacity:.58,transform:"rotate(-19 490 157)"});star(356,118,13,accent);star(558,66,9,accent);star(386,263,8,accent);circle(567,254,25,accent,.6);
+      }else if(holiday==="family"){
+        sun(504,89,40);house(434,354,88,100,mid);tree(355,361,.9,dark);tree(558,366,.83,mid);for(const [x,y,k] of [[375,383,.8],[435,382,.9],[551,383,.8]])flower(x,y,k,"#f6eee0");
+      }else if(holiday==="knowledge"){
+        sun(511,106,40);for(const [x,y,a] of [[348,228,40],[562,210,-42],[401,190,63]])leaf(x,y,a,accent,1);
+        path("M342 290Q422 267 472 303Q519 271 595 290V367Q521 348 472 379Q416 349 342 367Z","#f5efe0",.95);stroke("M472 303V379",dark,3);for(let i=0;i<3;i++){stroke("M367 "+(310+i*14)+"q45-12 84 5",mid,2);stroke("M492 "+(315+i*14)+"q43-17 81-5",mid,2);}
+      }else if(holiday==="halloween"){
+        sun(510,105,53,"#e5d3a5");for(const [x,y,k] of [[390,337,1],[483,320,1.45],[562,350,.8]]){const g=add("g",{transform:"translate("+x+" "+y+") scale("+k+")"});for(const cx of [-19,0,19])add("ellipse",{cx,cy:-13,rx:25,ry:30,fill:"#cf9466",opacity:.82},g);stroke("M0-44q4-12 12-10",dark,5,g);path("M-21-17l11-9 6 12ZM7-14l11-12 9 11ZM-17 0q17 15 35 0L13 9-10 10Z","#8d735c",.81,g);}for(const [x,y] of [[426,119],[567,172]])path("M"+x+" "+y+"q-10-20-27-9l8 20 7-11 12 11 10-11 8 11 8-20q-15-11-26 9Z",dark,.52);
+      }else if(holiday==="feb23"){
+        mountain(388,331,150,mid);mountain(500,336,221,dark);mountain(569,346,137,mid);sun(482,94,45,"#eedfb5");star(482,94,22,"#c5ad71");star(374,147,11,"#c5ad71");star(562,153,9,"#c5ad71");pine(460,380,70,mid);
+      }else if(holiday==="mar8"){
+        sun(493,102,50,"#e8bfd0");
+        for(const [x,y,k,c] of [[376,340,1.4,"#d49bb4"],[413,356,1.7,"#c8a4d5"],[450,341,2,"#e9b0bd"],[492,357,1.8,"#d59db8"],[536,348,1.38,"#edc4a8"]])flower(x,y,k,c);
+        path("M355 269Q450 310 550 269L474 374 436 374Z","#dfc7b8",.7);stroke("M417 330q35 22 73-3","#c98e9e",5);stroke("M454 340q-38 15-38-4q4-23 38 4q42-31 47-8q1 17-47 8","#c98e9e",3);
+      }else if(holiday==="may1"){
+        sun(532,82,40);kite(432,156);kite(540,221);bird(335,118);for(const [x,y,k] of [[312,361,.9],[377,350,1.2],[477,378,1.25],[562,357,1.1]])flower(x,y,k,"#f0cf8d");
+      }else if(holiday==="may9"){
+        sun(488,112,38,"#e7d2b3");
+        for(const [x,y,k] of [[372,364,1.2],[416,365,1.55],[462,360,1.65],[505,373,1.2]])flower(x,y,k,"#c8797c");
+        add("rect",{x:544,y:289,width:25,height:65,rx:5,fill:"#f5edda",opacity:.95});path("M557 282Q535 269 559 240Q571 263 566 274Q563 282 557 282Z","#d4a06b",.8);
+      }else if(holiday==="jun12"){
+        sun(510,96,43);house(339,352,56,68,mid);house(410,360,60,94,pale);house(488,356,68,124,mid);tree(570,380,.65,dark);ribbon(340,150);
+      }else if(holiday==="nov4"){
+        sun(520,98,40);tree(463,366,1.25,"#c8a584");tree(364,376,.73,"#d1b99c");house(528,362,52,60,mid);ribbon(350,175);for(const [x,y,a] of [[315,244,38],[567,234,60],[481,287,-35]])leaf(x,y,a,accent,.8);
+      }else if(m===12||m===1){
+        sun(477,102,42,"#d9e8f4");pine(343,355,108,mid);pine(459,367,183,dark);pine(552,355,138,mid);if(!weather||weather.kind==="snow")for(const [x,y] of [[313,170],[395,104],[540,160],[574,232],[480,231]])star(x,y,3,"#8fb5c9");
+      }else if(m===2){
+        mountain(372,338,168,mid);mountain(490,345,228,dark);mountain(581,347,162,mid);sun(481,86,36,"#e9dbad");pine(555,379,75,mid);
+      }else if(m===3){
+        sun(492,108,50,"#e9d4ae");stroke("M508 361q-7-85-67-158M491 293q40-52 60-106M472 254q-51-41-84-34",dark,4);for(const [x,y,a] of [[442,204,-35],[552,187,50],[388,220,-60],[471,253,-33],[504,271,52]])leaf(x,y,a,mid,.7);for(const [x,y] of [[398,337],[458,355],[544,383]])flower(x,y,.78,"#e4d8b3");
+      }else if(m===4){
+        sun(501,110,44,"#e6b2b8");tree(479,376,1.3,"#e7c1cb");tree(354,366,.85,"#c9dccc");for(const [x,y] of [[375,185],[510,192],[576,219],[411,310]])circle(x,y,6,"#dda4ba",.64);bird(327,128);
+      }else if(m===5){
+        sun(505,95,45);for(const [x,y,k] of [[337,370,1.08],[397,345,1.25],[465,377,1.15],[540,361,1.28]])flower(x,y,k,"#e0b4bb");bird(335,147);bird(521,202);
+      }else if(m===6){
+        sun(507,94,45);tree(453,373,1.38,mid);tree(552,355,.92,dark);stroke("M307 348H385M315 335H377M321 349v16M373 349v16",dark,5);bird(337,168);
+      }else if(m===7){
+        sun(493,111,51);for(const y of [310,331,352])stroke("M310 "+y+"q40-18 80 0t80 0t80 0",dark,3,svg,.5);path("M479 317h74l-15 15h-44Z",dark,.72);path("M518 248v65h-39Z",accent,.85);stroke("M518 248v70",dark,2);bird(345,151);
+      }else if(m===8){
+        sun(511,104,45);for(const [x,y] of [[380,371],[410,359],[442,375],[474,361],[511,378],[551,365]]){stroke("M"+x+" "+y+"v-92",dark,2);for(const dy of [22,34,46,58,70]){leaf(x-1,y-92+dy,-55,accent,.5);leaf(x+1,y-92+dy,55,accent,.5);}}bird(328,142);
+      }else if(m===9){
+        sun(501,101,43,"#e0c5a0");tree(473,370,1.3,"#d4b592");tree(562,367,.72,"#c9c5a5");for(const [x,y,a] of [[338,274,30],[531,221,65],[584,303,-40],[430,336,60]])leaf(x,y,a,accent,.8);
+      }else if(m===10){
+        sun(492,113,47,"#dec6ad");path("M402 302Q435 225 526 225Q572 239 585 302Z",accent,.7);stroke("M493 227v121q0 23 19 15",dark,4);for(const [x,y,a] of [[334,237,40],[389,192,-48],[547,175,65],[579,337,-30],[363,355,58]])leaf(x,y,a,mid,1);
+      }else{
+        sun(493,109,43,"#d9cec0");stroke("M477 372q0-95-14-173M469 276l-67-55M470 263l63-70M424 237l-12-30M505 232l35 6",dark,4);pine(566,374,82,mid);for(const [x,y,a] of [[398,249,-50],[532,226,62],[366,337,35]])leaf(x,y,a,accent,.7);
+      }
+      const cloud=(x,y,k)=>{const g=add("g",{transform:"translate("+x+" "+y+") scale("+k+")"});path("M-60 10Q-76-10-50-23Q-36-47-13-26Q9-61 39-29Q69-29 69-5Q75 15 50 16H-47Q-62 16-60 10Z","#afc3d0",.72,g);};
+      if(weather&&["rain","snow","cloudy","partly","fog"].includes(weather.kind)){cloud(478,102,1);if(weather.kind!=="partly")cloud(570,150,.64);}
+      if(weather?.kind==="rain")for(const [x,y] of [[420,156],[445,177],[473,148],[496,187],[524,159],[549,210],[452,222],[578,192]])stroke("M"+x+" "+y+"l-9 20","#8aaec4",2.5,svg,.68);
+      if(weather?.kind==="snow"&&season!=="winter")for(const [x,y] of [[414,160],[447,187],[483,155],[520,205],[552,184],[498,244]])stroke("M"+(x-5)+" "+y+"h10M"+x+" "+(y-5)+"v10M"+(x-4)+" "+(y-4)+"l8 8M"+(x-4)+" "+(y+4)+"l8-8","#8aaec4",1.5,svg,.72);
+      if(weather?.kind==="fog")for(let i=0;i<3;i++)stroke("M"+(380+i*16)+" "+(202+i*23)+"h"+(180-i*12),"#b6c8d1",6,svg,.48);
+      const scheduleScene=document.getElementById("scheduleSeasonScene");
+      scheduleScene.replaceChildren(...[...svg.children].map(child=>child.cloneNode(true)));
+      for(const key of ["theme","month","holiday","holidayName","weather"])scheduleScene.dataset[key]=svg.dataset[key];
+    }
+    // Real weather is disabled until the site owner accepts the provider's terms.
+    const MOSCOW_WEATHER_ENABLED=false;
+    const WEATHER_URL="https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=55.7558&lon=37.6173";
+    function parseMoscowWeather(data,now=Date.now()){
+      const points=data?.properties?.timeseries;
+      if(!Array.isArray(points))throw new Error("No weather data");
+      const point=points.filter(p=>Number.isFinite(Date.parse(p.time))).sort((a,b)=>Math.abs(Date.parse(a.time)-now)-Math.abs(Date.parse(b.time)-now))[0];
+      if(!point||Math.abs(Date.parse(point.time)-now)>3*3600000)throw new Error("Weather data stale");
+      const symbol=point.data?.next_1_hours?.summary?.symbol_code||point.data?.next_6_hours?.summary?.symbol_code;
+      if(typeof symbol!=="string")throw new Error("No weather symbol");
+      const kind=/snow|sleet/.test(symbol)?"snow":/rain|thunder/.test(symbol)?"rain":/fog/.test(symbol)?"fog":/partlycloudy|fair/.test(symbol)?"partly":/cloudy/.test(symbol)?"cloudy":/clearsky/.test(symbol)?"clear":null;
+      if(!kind)throw new Error("Unknown weather symbol");
+      return {kind,night:symbol.endsWith("_night"),time:point.time};
+    }
+    async function loadMoscowWeather(fetcher=fetch,enabled=MOSCOW_WEATHER_ENABLED){
+      if(!enabled)return null;
+      const now=Date.now(),key="sd-break-moscow-weather-v1";let cache=null;
+      try{cache=JSON.parse(localStorage.getItem(key)||"null");}catch{}
+      if(cache?.retryAt>now){if(cache.weather&&Math.abs(Date.parse(cache.weather.time)-now)<=3*3600000)return cache.weather;return null;}
+      try{
+        const response=await fetcher(WEATHER_URL,{credentials:"omit",signal:AbortSignal.timeout(4500)});
+        if(!response.ok){const delay=response.status===429?6*3600000:3600000;try{localStorage.setItem(key,JSON.stringify({retryAt:now+delay}));}catch{}return null;}
+        const weather=parseMoscowWeather(await response.json(),now);
+        const expires=Date.parse(response.headers.get("Expires")||"");
+        const retryAt=Math.max(now+60*60000,Number.isFinite(expires)?expires:0);
+        try{localStorage.setItem(key,JSON.stringify({weather,retryAt}));}catch{}
+        return weather;
+      }catch{try{localStorage.setItem(key,JSON.stringify({retryAt:now+3600000}));}catch{}return null;}
+    }
+    function applyWeather(weather){renderSeasonScene(sceneDate(),weather);for(const el of document.querySelectorAll(".weather-credit"))el.hidden=!weather;}
+    renderSeasonScene();
+    if(MOSCOW_WEATHER_ENABLED)void loadMoscowWeather().then(applyWeather);
+    const auth=firebase.auth();
+    auth.languageCode="ru";
+    const A=id=>document.getElementById(id);
+    const authPages={loading:'authLoading',login:'authLogin',register:'authRegister',verify:'authVerify',reset:'authReset',complete:'authComplete',blocked:'authBlocked',newPassword:'authNewPassword'};
+    let authPage='loading',resendAt=0,activeUid=null,accessUnsub=null,emailAccessUnsub=null,accessWatcherUid=null,accessState=null,uidAccessState=null,emailAccessState=null;
+    const actionParams=new URLSearchParams(location.search);
+    let actionCode=actionParams.get('oobCode'),actionMode=actionParams.get('mode'),actionPending=!!actionCode;
+    if(actionPending)history.replaceState(null,'',location.pathname);
+    function feedback(message='',error=false){
+      const el=A('authFeedback');el.textContent=message;el.hidden=!message;el.classList.toggle('error',error);
+    }
+    let lastAuthTrigger=null, settingsLoginRequested=false;
+    function showGuest(){
+      A('guestWrap').hidden=false;A('guestWrap').inert=false;A('authGate').hidden=true;A('scheduleWrap').hidden=true;A('scheduleWrap').inert=false;document.body.style.overflow='';
+    }
+    function closeAuth(){
+      if(accountBusy || authStarting || actionPending)return;
+      settingsLoginRequested=false;
+      if(freeMode && guestActive){showSchedule();lastAuthTrigger?.focus();return;}
+      showGuest();if(freeMode)void connectAuth();lastAuthTrigger?.focus();
+    }
+    function showSchedule(){
+      A('authGate').hidden=true;A('guestWrap').hidden=true;A('guestWrap').inert=false;A('scheduleWrap').hidden=false;A('scheduleWrap').inert=false;document.body.style.overflow='';
+    }
+    function renderAccessMode(){
+      const panel=document.getElementById("accessModePanel"),toggle=document.getElementById("requireAccountsToggle");
+      if(!panel||!toggle)return;
+      panel.hidden=!isOwner();toggle.checked=!freeMode;toggle.disabled=!isOwner()||!modeReady||modeSaving||!canMutate();
+      document.getElementById("accessModeDescription").textContent=freeMode?"Свободный доступ: любой посетитель может указать имя.":"Регистрация и подтверждённый аккаунт обязательны.";
+      document.getElementById("guestRegister").hidden=freeMode;
+      document.getElementById("loginDescription").textContent=freeMode?"Войдите в личный аккаунт. Настройки доступны владельцу и администраторам.":"Войдите в свой аккаунт, чтобы открыть график и управлять своими бронями.";
+      document.getElementById("registerAccessNote").hidden=!freeMode;
+      document.getElementById("staffLogin").hidden=!guestActive;
+      document.getElementById("accountPill").hidden=guestActive;
+      document.getElementById("logoutHeader").hidden=guestActive;
+    }
+    async function changeAccessMode(){
+      const next=A("requireAccountsToggle").checked;
+      renderAccessMode();
+      if(!isOwner()||!canMutate()||modeSaving||next===!freeMode)return;
+      const dialog=A("modeConfirmDialog");if(dialog.open)return;
+      A("modeConfirmTitle").textContent=next?"Включить регистрацию и вход?":"Включить свободный доступ?";
+      A("modeConfirmMessage").textContent=next?"Гостям снова потребуется подтверждённый аккаунт. Все записи и аккаунты сохранятся.":"Любой посетитель сможет открыть расписание и записаться под любым именем. Блокировка аккаунта не закрывает гостевой доступ. Брони с аккаунта останутся защищёнными.";
+      A("modeConfirmYes").textContent=next?"Включить":"Переключить";
+      dialog.returnValue="cancel";dialog.showModal();
+      const accepted=await new Promise(resolve=>dialog.addEventListener("close",()=>resolve(dialog.returnValue==="confirm"),{once:true}));
+      if(!accepted||!isOwner()||!canMutate())return;
+      modeSaving=true;renderAccessMode();
+      try{await accessModeRef.set({requireAccounts:next});A("supervisorSaveError").textContent="Режим доступа сохранён.";}
+      catch(e){A("supervisorSaveError").textContent="Не удалось изменить режим доступа.";}
+      finally{modeSaving=false;renderAccessMode();}
+    }
+    A("requireAccountsToggle").addEventListener("change",()=>void changeAccessMode());
+    A("staffLogin").addEventListener("click",e=>{lastAuthTrigger=e.currentTarget;settingsLoginRequested=true;showAuth("login");});
+    function showAuth(page,message='',error=false){
+      authPage=page;
+      A("authGate").querySelectorAll(".password-toggle[aria-pressed=true]").forEach(b=>b.click());
+      A('guestWrap').hidden=guestActive;A('guestWrap').inert=true;A('authGate').hidden=false;A('scheduleWrap').hidden=!guestActive;A('scheduleWrap').inert=true;document.body.style.overflow='hidden';
+      for(const [key,id] of Object.entries(authPages))A(id).hidden=key!==page;
+      feedback(message,error);
+      const form=A(authPages[page]);(form.querySelector("input,button")||A("authClose")).focus({preventScroll:true});
+    }
+    document.querySelectorAll("[data-auth-open]").forEach(btn=>btn.addEventListener("click",()=>{lastAuthTrigger=btn;showAuth(auth.currentUser&&!auth.currentUser.isAnonymous?["verify","complete","blocked"].includes(authPage)?authPage:"login":"login");}));
+    A("authClose").addEventListener("click",closeAuth);
+    A("guestRegister").addEventListener("click",e=>{lastAuthTrigger=e.currentTarget;if(auth.currentUser&&!auth.currentUser.isAnonymous){showAuth(["verify","complete","blocked"].includes(authPage)?authPage:"login");return;}showAuth("register");});
+    const eyeSvg='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.7-7 10-7 10 7 10 7-3.7 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+    const hideSvg='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M3.3 7.7C2.4 8.8 2 10 2 12s3.7 7 10 7c1.8 0 3.3-.5 4.7-1.3M7 5.2A12 12 0 0 1 12 5c6.3 0 10 7 10 7a15 15 0 0 1-3.1 3.7"/></svg>';
+    for(const input of A("authGate").querySelectorAll('input[type="password"]')){
+      const wrap=document.createElement("div");wrap.className="password-wrap";input.before(wrap);wrap.append(input);
+      const button=document.createElement("button");button.className="password-toggle";button.type="button";button.innerHTML=eyeSvg;button.setAttribute("aria-label","Показать пароль");button.setAttribute("aria-pressed","false");
+      button.addEventListener("click",()=>{const show=input.type==="password";input.type=show?"text":"password";button.setAttribute("aria-pressed",String(show));button.setAttribute("aria-label",show?"Скрыть пароль":"Показать пароль");button.innerHTML=show?hideSvg:eyeSvg;});
+      wrap.append(button);
+    }
+    A("authGate").addEventListener("click",e=>{if(e.target===A("authGate"))closeAuth();});
+    document.addEventListener("keydown",e=>{if(A("authGate").hidden)return;if(e.key==="Escape"){e.preventDefault();closeAuth();return;}if(e.key==="Tab"){const list=[...A("authGate").querySelectorAll("button,input,a")].filter(el=>!el.disabled&&el.getClientRects().length);if(!list.length)return;const first=list[0],last=list.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
+    function readName(first,last){
+      first=first.normalize('NFC').trim().replace(/\s+/g,' ');last=last.normalize('NFC').trim().replace(/\s+/g,' ');
+      const valid=/^[\p{L}\p{M}][\p{L}\p{M} '\u2019-]{0,39}$/u;
+      if(!valid.test(first)||!valid.test(last))throw new Error('Укажите настоящее имя и фамилию (до 40 символов каждое).');
+      return {firstName:first,lastName:last,fullName:first+' '+last};
+    }
+    function accountError(e){
+      const messages={'auth/email-already-in-use':'Аккаунт с такой почтой уже существует. Войдите или восстановите пароль.','auth/invalid-email':'Проверьте адрес электронной почты.','auth/weak-password':'Пароль должен содержать не менее 8 символов.','auth/wrong-password':'Неверная почта или пароль.','auth/user-not-found':'Неверная почта или пароль.','auth/invalid-credential':'Неверная почта или пароль.','auth/invalid-login-credentials':'Неверная почта или пароль.','auth/too-many-requests':'Слишком много попыток. Попробуйте позже.','auth/network-request-failed':'Нет соединения. Попробуйте ещё раз.','permission-denied':'Не удалось сохранить данные аккаунта. Попробуйте войти снова.'};
+      return messages[e?.code]||(!e?.code && /[А-Яа-яЁё]/.test(e?.message||'') && !/firebase/i.test(e?.message||'') ? e.message : 'Произошла ошибка. Попробуйте ещё раз.');
+    }
+    function stopAccountData(keepAccess=false){
+      ++accountEpoch;++subscriptionEpoch;
+      if(!keepAccess){if(accessUnsub){accessUnsub();accessUnsub=null;}if(emailAccessUnsub){emailAccessUnsub();emailAccessUnsub=null;}accessWatcherUid=null;accessState=null;uidAccessState=null;emailAccessState=null;}
+      if(roleUnsub){roleUnsub();roleUnsub=null;}
+      stopRoster();roleLevel="employee";seniorUnlocked=false;supervisorBtn.hidden=true;document.getElementById("accountRole").hidden=true;
+      if(unsub){unsub();unsub=null;}
+      if(seniorSettingsUnsub){seniorSettingsUnsub();seniorSettingsUnsub=null;}
+      authReady=false;guestActive=false;employeeProfile=null;activeUid=null;dataReady=false;dayServerReady=false;settingsServerReady=false;bookingsCache=[];subscribedDate=null;renderedDate=null;slotViews.clear();
+      boardEl.replaceChildren();nameEl.value='';A('accountName').textContent='';
+      selectedTime=null;selectedLunchSlot=null;editingBooking=null;dragBookingId=null;dragSession=null;
+      for(const id of ['editModal','supervisorModal','lunchesModal','allModal']) {const el=A(id);el?.classList.remove('open');el?.setAttribute('aria-hidden','true');}
+      if(deleteConfirmDialog.open)deleteConfirmDialog.close();if(A('modeConfirmDialog').open)A('modeConfirmDialog').close();if(A('accessConfirmDialog').open)A('accessConfirmDialog').close();
+      if(retryTimer){clearTimeout(retryTimer);retryTimer=null;}
+      if(reconnectWatchdog){clearTimeout(reconnectWatchdog);reconnectWatchdog=null;}
+      if(seniorUnlocked)void logoutSupervisor();
+      A('lunchTableBody')?.replaceChildren();
+      A('scheduleWrap').hidden=true;
+    }
+    async function profileFor(user){return db.collection('employee_profiles').doc(user.uid).get({source:'server'});}
+    async function createProfile(user,names){const batch=db.batch();batch.set(db.collection('employee_profiles').doc(user.uid),names);batch.set(db.collection('employee_contacts').doc(user.uid),{email:user.email});await batch.commit();}
+    function showBlocked(state){
+      A("blockedMessage").textContent=state==="removed"?"Ваш аккаунт удалён из списка сотрудников. Обратитесь к владельцу сайта.":"Ваш аккаунт заблокирован. Обратитесь к владельцу сайта.";
+      if(authReady||activeUid)stopAccountData(true);
+      showAuth("blocked");
+    }
+    function watchOwnAccess(user){
+      if(accessWatcherUid===user.uid&&accessUnsub&&emailAccessUnsub)return;
+      if(accessUnsub)accessUnsub();if(emailAccessUnsub)emailAccessUnsub();accessWatcherUid=user.uid;
+      const apply=(snap,email)=>{
+        if(auth.currentUser?.uid!==user.uid||accessWatcherUid!==user.uid||snap.metadata.fromCache)return;
+        if(email)emailAccessState=snap.exists?snap.data().state:null;else uidAccessState=snap.exists?snap.data().state:null;
+        const previous=accessState;accessState=uidAccessState||emailAccessState;
+        if(accessState){showBlocked(accessState);}
+        else if(previous&&!authReady&&!authStarting&&!accountBusy)void connectAuth();
+      };
+      const fail=()=>{if(auth.currentUser?.uid===user.uid&&authReady){stopAccountData();showAuth("login","Не удалось подтвердить доступ. Попробуйте войти снова.",true);}};
+      accessUnsub=db.collection("employee_access").doc(user.uid).onSnapshot({includeMetadataChanges:true},snap=>apply(snap,false),fail);
+      emailAccessUnsub=db.collection("employee_email_access").doc(emailBlockKey(user.email)).onSnapshot({includeMetadataChanges:true},snap=>apply(snap,true),fail);
+    }
+    async function connectAuth(){
+      if(actionPending || accountBusy || authStarting || authReady || !modeReady || !authResolved || navigator.onLine===false)return;
+      let user=auth.currentUser;
+      if(!user && freeMode){
+        authStarting=true;
+        try{user=(await auth.signInAnonymously()).user;}catch(e){authError=e;showGuest();feedback(accountError(e),true);return;}finally{authStarting=false;}
+      }
+      if(!user){if(A('authGate').hidden)showGuest();return;}
+      if(user.isAnonymous){
+        if(!freeMode){await auth.signOut();showGuest();return;}
+        guestActive=true;activeUid=user.uid;authReady=true;authError=null;
+        nameEl.value="";nameEl.readOnly=false;nameEl.classList.remove("profile-input");nameEl.placeholder="Введите имя";
+        A("bookingNameHint").textContent="Введите имя сотрудника.";
+        showSchedule();renderAccessMode();subscribeSeniorSettings();subscribe();return;
+      }
+      authStarting=true;authError=null;
+      const epoch=++accountEpoch;
+      try{
+        await user.reload();
+        if(auth.currentUser?.uid!==user.uid || epoch!==accountEpoch)return;
+        if(!user.emailVerified){A('verifyAddress').textContent=user.email;showAuth('verify');return;}
+        await user.getIdToken(true);
+        const [access,emailAccess]=await Promise.all([db.collection('employee_access').doc(user.uid).get({source:'server'}),db.collection('employee_email_access').doc(emailBlockKey(user.email)).get({source:'server'})]);
+        if(auth.currentUser?.uid!==user.uid||epoch!==accountEpoch)return;
+        uidAccessState=access.exists?access.data().state:null;emailAccessState=emailAccess.exists?emailAccess.data().state:null;accessState=uidAccessState||emailAccessState;watchOwnAccess(user);
+        if(accessState){showBlocked(accessState);return;}
+        const snap=await profileFor(user);
+        if(auth.currentUser?.uid!==user.uid || epoch!==accountEpoch)return;
+        if(accessState){showBlocked(accessState);return;}
+        if(!snap.exists){showAuth('complete');return;}
+        employeeProfile=snap.data();activeUid=user.uid;
+        if(!employeeProfile.fullName)throw new Error('Не удалось получить имя сотрудника.');
+        nameEl.readOnly=true;nameEl.classList.add('profile-input');nameEl.placeholder='';A('bookingNameHint').textContent='Имя и фамилия из вашего аккаунта';nameEl.value=employeeProfile.fullName;A('accountName').textContent=employeeProfile.fullName;A("accountAvatar").textContent=(employeeProfile.firstName?.[0]||"")+(employeeProfile.lastName?.[0]||"");
+        showSchedule();
+        authReady=true;authError=null;renderAccessMode();subscribeRole(user);subscribeSeniorSettings();subscribe();
+      }catch(e){if(epoch===accountEpoch){authError=e;showAuth('login',accountError(e),true);}}
+      finally{authStarting=false;}
+    }
+    async function perform(form,action){
+      if(accountBusy)return;
+      accountBusy=true;feedback();const btn=form?.querySelector?.('button[type=submit]')||form;
+      if(btn)btn.disabled=true;
+      try{await action();}
+      catch(e){feedback(accountError(e),true);}
+      finally{accountBusy=false;if(btn)btn.disabled=false;}
+    }
+    document.querySelectorAll('[data-auth-page]').forEach(btn=>btn.addEventListener('click',()=>{
+      if(accountBusy)return;
+      const page=btn.dataset.authPage;
+      if(actionPending){actionPending=false;actionCode=null;}
+      if(page==='reset')A('resetEmail').value=A('loginEmail').value;
+      showAuth(page);
+    }));
+    document.querySelectorAll('[data-auth-exit]').forEach(btn=>btn.addEventListener('click',async()=>{
+      if(busy||accountBusy)return;
+      await perform(btn,async()=>{settingsLoginRequested=false;stopAccountData();await auth.signOut();A('loginPassword').value='';showGuest();accountBusy=false;if(freeMode)await connectAuth();});
+    }));
+    A('registerForm').addEventListener('submit',e=>{e.preventDefault();void perform(e.currentTarget,async()=>{
+      const names=readName(A('regFirst').value,A('regLast').value),email=A('regEmail').value.trim(),pass=A('regPassword').value;
+      if(pass.length<8)throw new Error('Пароль должен содержать не менее 8 символов.');
+      if(pass!==A('regConfirm').value)throw new Error('Пароли не совпадают.');
+      const credential=await auth.createUserWithEmailAndPassword(email,pass);
+      if(guestActive)stopAccountData();
+      await createProfile(credential.user,names);
+      try{await credential.user.sendEmailVerification();resendAt=Date.now();}catch(e){A('verifyAddress').textContent=email;showAuth('verify','Аккаунт создан. Не удалось отправить письмо. Повторите отправку.',true);return;}
+      A('regPassword').value='';A('regConfirm').value='';
+      A('verifyAddress').textContent=email;showAuth('verify','Письмо отправлено. Проверьте также папку «Спам».');
+    });});
+    A('loginForm').addEventListener('submit',e=>{e.preventDefault();void perform(e.currentTarget,async()=>{
+      const credential=await auth.signInWithEmailAndPassword(A('loginEmail').value.trim(),A('loginPassword').value);
+      if(guestActive)stopAccountData();
+      A('loginPassword').value='';accountBusy=false;await connectAuth();
+    });});
+    A('resetForm').addEventListener('submit',e=>{e.preventDefault();void perform(e.currentTarget,async()=>{
+      const email=A('resetEmail').value.trim();
+      try{await auth.sendPasswordResetEmail(email);}catch(e){if(e.code!=='auth/user-not-found')throw e;}
+      feedback('Если аккаунт зарегистрирован, письмо со ссылкой для восстановления будет отправлено. Проверьте также папку «Спам».');
+    });});
+    A('checkVerification').addEventListener('click',()=>void perform(A('checkVerification'),async()=>{
+      const user=auth.currentUser;if(!user)throw new Error('Войдите снова.');
+      await user.reload();
+      if(!user.emailVerified){feedback('Почта ещё не подтверждена. Откройте ссылку из письма.',true);return;}
+      accountBusy=false;await connectAuth();
+    }));
+    A('resendVerification').addEventListener('click',()=>void perform(A('resendVerification'),async()=>{
+      if(Date.now()-resendAt<60000)throw new Error('Подождите минуту до повторной отправки.');
+      const user=auth.currentUser;if(!user)throw new Error('Войдите снова.');
+      await user.sendEmailVerification();resendAt=Date.now();feedback('Письмо отправлено повторно.');
+    }));
+    A('completeForm').addEventListener('submit',e=>{e.preventDefault();void perform(e.currentTarget,async()=>{
+      const user=auth.currentUser;if(!user)throw new Error('Войдите снова.');
+      await createProfile(user,readName(A('completeFirst').value,A('completeLast').value));
+      accountBusy=false;await connectAuth();
+    });});
+    A('newPasswordForm').addEventListener('submit',e=>{e.preventDefault();void perform(e.currentTarget,async()=>{
+      const pass=A('newPassword').value,confirm=A('newPasswordConfirm').value;
+      if(pass.length<8 || pass!==confirm)throw new Error('Введённые пароли должны совпадать и содержать не менее 8 символов.');
+      await auth.confirmPasswordReset(actionCode,pass);actionPending=false;actionCode=null;
+      A('newPassword').value='';A('newPasswordConfirm').value='';
+      if(auth.currentUser){stopAccountData();await auth.signOut();}
+      showAuth('login','Пароль изменён. Войдите с новым паролем.');
+    });});
+    async function handleEmailAction(){
+      if(!actionPending)return;
+      try{
+        if(actionMode==='resetPassword'){
+          await auth.verifyPasswordResetCode(actionCode);showAuth('newPassword');return;
+        }
+        if(actionMode==='verifyEmail'){
+          await auth.applyActionCode(actionCode);actionPending=false;actionCode=null;
+          if(auth.currentUser){await connectAuth();}else showAuth('login','Почта подтверждена. Теперь можно войти.');
+          return;
+        }
+        throw new Error('Неизвестный тип ссылки.');
+      }catch(e){actionPending=false;actionCode=null;showAuth('login','Ссылка недействительна или устарела. Запросите новую.',true);}
+    }
+    void handleEmailAction();
+    // Public configuration is observed independently of a login session; default is closed.
+    accessModeRef.onSnapshot({includeMetadataChanges:true},async snap=>{
+      if(snap.metadata.fromCache||snap.metadata.hasPendingWrites)return;
+      const old=freeMode;freeMode=snap.exists&&snap.data().requireAccounts===false;modeReady=true;renderAccessMode();
+      if(old&&!freeMode && (guestActive||auth.currentUser?.isAnonymous)){
+        stopAccountData();showGuest();await auth.signOut();
+      }else if(freeMode&&!authReady&&!actionPending&&!accountBusy){await connectAuth();}
+      else if(!authReady&&!actionPending&&!accountBusy){await connectAuth();}
+      updateConnectionStatus();
+    },err=>{modeReady=false;freeMode=false;if(guestActive){stopAccountData();showGuest();}updateConnectionStatus();});
+    // Native Firebase persistence survives refresh and new tabs on this browser.
+    auth.onAuthStateChanged(async user=>{
+      authResolved=true;
+      if(!modeReady||actionPending || accountBusy)return;
+      if(authReady && user?.uid===activeUid)return;
+      if(!user){stopAccountData();if(freeMode&&modeReady){await connectAuth();return;}if(A('authGate').hidden)showGuest();else if(authPage==='loading')showGuest();return;}
+      if(authReady){stopAccountData();}
+      await connectAuth();
+    });
 
     bookingSearchEl.addEventListener("input",updateBookingSearch);
     clearSearchBtn.addEventListener("click",()=>{bookingSearchEl.value="";updateBookingSearch();bookingSearchEl.focus();});
