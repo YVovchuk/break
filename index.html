@@ -344,12 +344,6 @@
     .slot.booked strong{color:var(--danger)}
     .slot.booked small{color:#991b1b}
     .slot.booked:hover{transform:none}
-    .legend{
-      display:flex;
-      gap:10px;
-      flex-wrap:wrap;
-    }
-    .legend .pill{padding:8px 12px;font-size:12px}
     .result{
       border-radius:18px;
       padding:15px;
@@ -778,8 +772,6 @@
     .result{background:#eaf3fa;border:1px solid #d5e5f1;color:#234d6d;border-radius:10px;padding:12px;min-height:0;font-size:12px}
     .result.error{background:#fceff1;border-color:#f5ccd2}.edit-error{grid-column:1/-1;color:var(--danger);font-size:13px}.edit-error:empty{display:none}
     .right-head{margin:0 0 14px;align-items:flex-start}.right-head h2{text-transform:capitalize}.right-head p{font-size:12px;max-width:550px}
-    .legend{gap:6px}.legend-tag{font-size:11px;font-weight:700;border-radius:6px;padding:5px 8px;border:1px solid transparent}
-    .lunch-key{color:#805316;background:#fff0d7;border-color:#f1d8ac}.break-key{color:#185986;background:#e6f1fa;border-color:#cddfed}.blocked-key{background:#f0f2f5;color:#748195;border-color:#e1e6eb}
     .summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}
     .stat{padding:12px 14px;border:1px solid var(--border);border-radius:11px;background:#f7f9fb;min-height:0}.stat strong{font-size:22px;font-variant-numeric:tabular-nums;margin:0 0 3px}.stat span{font-size:11px}
     .board{gap:11px}.band{padding:10px;background:#f5f8fa;border:1px solid #e1e8ef;border-radius:12px}
@@ -801,7 +793,7 @@
     :focus-visible{outline:2px solid #2879a8;outline-offset:2px}
     @media(min-width:1201px){.slot-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
     @media(max-width:1150px){.layout{grid-template-columns:265px minmax(0,1fr)}.slot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.left,.right{padding:14px}}
-    @media(max-width:760px){body{padding:12px}.layout{grid-template-columns:minmax(0,1fr)}.left{position:static;max-height:none;overflow:visible}.top{align-items:flex-start}.top-actions{width:100%}.top-actions .button{flex:1}.slot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.right-head{display:block}.legend{margin-top:9px}.summary{gap:6px}.stat{padding:10px 8px}.stat span{font-size:10px}.booking-action{position:sticky;bottom:0;background:white;z-index:10;padding:8px 0}.modal{padding:10px}.modal-card{padding:15px}.edit-form{grid-template-columns:1fr}input,select{font-size:16px}}
+    @media(max-width:760px){body{padding:12px}.layout{grid-template-columns:minmax(0,1fr)}.left{position:static;max-height:none;overflow:visible}.top{align-items:flex-start}.top-actions{width:100%}.top-actions .button{flex:1}.slot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.right-head{display:block}.summary{gap:6px}.stat{padding:10px 8px}.stat span{font-size:10px}.booking-action{position:sticky;bottom:0;background:white;z-index:10;padding:8px 0}.modal{padding:10px}.modal-card{padding:15px}.edit-form{grid-template-columns:1fr}input,select{font-size:16px}}
     @media(max-width:760px){body.has-selection{padding-bottom:132px}body.has-selection .booking-action{position:fixed;left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));z-index:20;padding:10px;border:1px solid var(--border);border-radius:14px;box-shadow:0 6px 24px #183d5830;background:#fff}.booking-action .result{padding:9px}}
     @media(max-width:390px){.slot-grid{grid-template-columns:minmax(0,1fr)}.band{padding:8px}.top .brand b{font-size:20px}}
     @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -915,8 +907,7 @@
   .top-actions .button.ghost{background:#fff;border:1px solid #d6e1ea}
   .top-actions .button.ghost:hover{background:#f5f9fc;border-color:#a6c4d9}
   .top-actions .pill{min-height:40px;border-radius:11px;background:#fff;border:1px solid #d6e1ea}
-  .account-pill{min-height:40px;padding:5px 9px 5px 5px;gap:7px;border-radius:11px}
-  .account-avatar{width:29px;height:29px;display:grid;place-items:center;flex:none;border-radius:9px;background:#dfeef8;color:#175882;font-size:11px;letter-spacing:.02em;font-weight:750}
+  .account-pill{min-height:40px;padding:5px 9px;gap:7px;border-radius:11px}
   #accountName{max-width:180px}.role-badge{background:#e5f1fb;color:#195a87}
   #logoutHeader{color:#37566e;border-color:#d6e1ea;background:#fff}
   .guest-panel{margin-top:11vh;padding:40px 42px;max-width:720px}
@@ -1058,7 +1049,7 @@
         </div>
       </div>
       <div class="top-actions"><div class="pill" id="dbState" role="status"><span class="dot pending"></span>Подключение…</div>
-        <div class="account-pill" id="accountPill"><div class="account-avatar" aria-hidden="true" id="accountAvatar"></div><span id="accountName"></span><small class="role-badge" id="accountRole" hidden></small></div>
+        <div class="account-pill" id="accountPill"><span id="accountName"></span><small class="role-badge" id="accountRole" hidden></small></div>
         <button class="button ghost supervisor-trigger" id="supervisorBtn" type="button" hidden>Настройки</button>
         <a class="button ghost supervisor-trigger" href="https://time.rolf.ru/rolftech/messages/@yury" target="_blank" rel="noopener noreferrer">Поддержка</a>
         <button class="button ghost supervisor-trigger" id="staffLogin" type="button" hidden>Настройки</button>
@@ -1117,7 +1108,6 @@
                 <h2 id="boardDate">Бронирования</h2>
                 <p>Выберите свободную ячейку. Карандаш — изменить запись, перетаскивание — перенести.</p>
               </div>
-              <div class="legend"><span class="legend-tag lunch-key">Обед</span><span class="legend-tag break-key">Перерыв</span><span class="legend-tag blocked-key">Недоступно</span></div>
             </div>
             <div class="summary"><div class="stat"><strong id="lunchCount">0</strong><span>Обедов</span></div><div class="stat"><strong id="breakCount">0</strong><span>Перерывов</span></div><div class="stat"><strong id="freeCount">0</strong><span>Свободно выбранного типа</span></div></div>
 
@@ -1132,7 +1122,7 @@
 
     </div>
     <div class="weather-credit" hidden>Погода: <a href="https://www.met.no/en" target="_blank" rel="noopener noreferrer">MET Norway</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, адаптировано</div>
-    <footer class="version-note">Версия 2026.12.31-7</footer>
+    <footer class="version-note">Версия 2026.12.31-8</footer>
   </div>
 
   <div class="modal" id="editModal" aria-hidden="true">
@@ -3277,7 +3267,7 @@
         if(!snap.exists){showAuth('complete');return;}
         employeeProfile=snap.data();activeUid=user.uid;
         if(!employeeProfile.fullName)throw new Error('Не удалось получить имя сотрудника.');
-        nameEl.readOnly=true;nameEl.classList.add('profile-input');nameEl.placeholder='';A('bookingNameHint').textContent='Имя и фамилия из вашего аккаунта';nameEl.value=employeeProfile.fullName;A('accountName').textContent=employeeProfile.fullName;A("accountAvatar").textContent=(employeeProfile.firstName?.[0]||"")+(employeeProfile.lastName?.[0]||"");
+        nameEl.readOnly=true;nameEl.classList.add('profile-input');nameEl.placeholder='';A('bookingNameHint').textContent='Имя и фамилия из вашего аккаунта';nameEl.value=employeeProfile.fullName;A('accountName').textContent=employeeProfile.fullName;
         showSchedule();
         authReady=true;authError=null;renderAccessMode();subscribeRole(user);subscribeSeniorSettings();subscribe();
       }catch(e){if(epoch===accountEpoch){authError=e;showAuth('login',accountError(e),true);}}
